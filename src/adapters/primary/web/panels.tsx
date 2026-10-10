@@ -113,7 +113,7 @@ export function ModelPicker({ t, market }: { t: Triage; market: MarketSnapshot }
 export function PriceInput({ t, big }: { t: Triage; big?: boolean }) {
   return (
     <label className="block">
-      <Label n="02">Precio publicado (S/)</Label>
+      <Label n="01">Precio publicado (S/)</Label>
       <div className="flex items-center rounded-md border border-input bg-background focus-within:border-primary">
         <span className="pl-4 font-mono text-muted-foreground">S/</span>
         <input

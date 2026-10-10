@@ -57,7 +57,7 @@ export function TriageCockpit({ market }: { market: MarketSnapshot }) {
             <PriceInput t={t} big />
           </Panel>
           <Panel>
-            <Label n="01">Modelo objetivo</Label>
+            <Label n="02">Modelo objetivo</Label>
             <ModelPicker t={t} market={market} />
           </Panel>
           <Panel>

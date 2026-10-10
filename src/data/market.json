@@ -1,0 +1,276 @@
+{
+  "version": "2026.10.10-v2",
+  "config_global": {
+    "margen_minimo": 70,
+    "castigo_tapa_rajada": 60,
+    "castigo_solo_un_chip": 40,
+    "liquidez_max_horas": 48,
+    "liquidez_comparador": "<=",
+    "techo_negociable_sobre_regular": 1.2,
+    "_asumidos": [
+      "castigo_solo_un_chip",
+      "techo_negociable_sobre_regular",
+      "liquidez_comparador"
+    ]
+  },
+  "reglas_duras": {
+    "pantalla_rajada": "ABORTAR",
+    "pantalla_manchada": "ABORTAR",
+    "cuenta_vinculada_activa": "ABORTAR",
+    "bloqueo_operadora": "ABORTAR",
+    "modelo_no_listado": "ABORTAR",
+    "_asumidos": [
+      "bloqueo_operadora",
+      "pantalla_manchada",
+      "modelo_no_listado"
+    ]
+  },
+  "market_graph": {
+    "XIAOMI_REDMI_NOTE_12": {
+      "tipo": "Chatarra_Comun",
+      "competidor_directo": [
+        "GAMA_BAJA_ANTIGUA"
+      ],
+      "precio_regular_2da": 280,
+      "precio_caza_ideal": 180,
+      "precio_caza_maximo": 230,
+      "precio_venta_objetivo": 300,
+      "liquidez_horas": 48,
+      "notas": "Se mueve todos los días. Revisar cuenta Mi obligatoriamente.",
+      "id": "XIAOMI_REDMI_NOTE_12",
+      "activo": true,
+      "checklist_obligatorio": [
+        "cuenta_mi"
+      ]
+    },
+    "XIAOMI_REDMI_13C_14C_15C": {
+      "tipo": "ANCLA_PROHIBIDO",
+      "competidor_directo": [
+        "GAMA_BAJA"
+      ],
+      "precio_regular_2da": 250,
+      "precio_caza_ideal": 120,
+      "precio_caza_maximo": 150,
+      "precio_venta_objetivo": 200,
+      "liquidez_horas": 96,
+      "notas": "Falsos premium. Lentos. Se sufre para vender a 250.",
+      "id": "XIAOMI_REDMI_13C_14C_15C",
+      "activo": true,
+      "regla_ancla": {
+        "umbral_publicado": 150,
+        "ignora_liquidez": true
+      }
+    },
+    "XIAOMI_REDMI_NOTE_15_BASE": {
+      "tipo": "Motor_Principal",
+      "competidor_directo": [
+        "SAMSUNG_A27"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 300,
+      "precio_caza_maximo": 330,
+      "precio_venta_objetivo": 420,
+      "liquidez_horas": 24,
+      "notas": "Si está limpio, invertir de inmediato. Margen de 100 soles casi sin esfuerzo.",
+      "id": "XIAOMI_REDMI_NOTE_15_BASE",
+      "activo": true
+    },
+    "XIAOMI_REDMI_NOTE_15_PRO": {
+      "tipo": "Regateado",
+      "competidor_directo": [
+        "HONOR_MAGIC7_LITE"
+      ],
+      "precio_regular_2da": 600,
+      "precio_caza_ideal": 400,
+      "precio_caza_maximo": 520,
+      "precio_venta_objetivo": 550,
+      "liquidez_horas": 48,
+      "notas": "Si es color Titanio/Plomo claro, el precio de venta sube a 630-650. Techo de paga en la calle: 750 (nadie paga más por un Xiaomi a este nivel).",
+      "id": "XIAOMI_REDMI_NOTE_15_PRO",
+      "activo": true,
+      "modificadores_color": [
+        {
+          "colores": [
+            "titanio",
+            "plomo_claro"
+          ],
+          "precio_venta_objetivo": 640,
+          "_nota": "punto medio de 630-650"
+        }
+      ]
+    },
+    "POCO_M8_PRO": {
+      "tipo": "Caza_Rapida",
+      "competidor_directo": [
+        "REDMI_NOTE_15_BASE"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 320,
+      "precio_caza_maximo": 350,
+      "precio_venta_objetivo": 430,
+      "liquidez_horas": 24,
+      "notas": "Enfocar venta 100% en gaming (corre a 60 FPS). Rota en un día.",
+      "id": "POCO_M8_PRO",
+      "activo": true
+    },
+    "POCO_X6_PRO_X7_PRO": {
+      "tipo": "Nicho_Gamer_Alta_Gama",
+      "competidor_directo": [
+        "XIAOMI_13T"
+      ],
+      "precio_regular_2da": 880,
+      "precio_caza_ideal": 680,
+      "precio_caza_maximo": 730,
+      "precio_venta_objetivo": 850,
+      "liquidez_horas": 36,
+      "notas": "Gamers desesperados pagan capricho si es serie X.",
+      "id": "POCO_X6_PRO_X7_PRO",
+      "activo": true
+    },
+    "XIAOMI_13T_14T": {
+      "tipo": "Gama_Alta_Barata",
+      "competidor_directo": [
+        "SAMSUNG_S23_FE"
+      ],
+      "precio_regular_2da": 950,
+      "precio_caza_ideal": 750,
+      "precio_caza_maximo": 780,
+      "precio_venta_objetivo": 900,
+      "liquidez_horas": 36,
+      "notas": "Vender resaltando cámaras Leica y carga rápida.",
+      "id": "XIAOMI_13T_14T",
+      "activo": true
+    },
+    "SAMSUNG_A26": {
+      "tipo": "Cheque_Portador",
+      "competidor_directo": [
+        "REDMI_NOTE_15_BASE"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 300,
+      "precio_caza_maximo": 350,
+      "precio_venta_objetivo": 450,
+      "liquidez_horas": 24,
+      "notas": "Ojo con versión de 1 SIM. Revisar Knox y PayJoy.",
+      "id": "SAMSUNG_A26",
+      "activo": true,
+      "penalizacion_solo_un_chip": true,
+      "checklist_obligatorio": [
+        "knox",
+        "payjoy"
+      ]
+    },
+    "SAMSUNG_A27_A36": {
+      "tipo": "Seguro_Rapido",
+      "competidor_directo": [
+        "POCO_M8_PRO"
+      ],
+      "precio_regular_2da": 480,
+      "precio_caza_ideal": 350,
+      "precio_caza_maximo": 400,
+      "precio_venta_objetivo": 450,
+      "liquidez_horas": 24,
+      "notas": "Fluidos, cero peros en la calle.",
+      "id": "SAMSUNG_A27_A36",
+      "activo": true
+    },
+    "SAMSUNG_A55_A56": {
+      "tipo": "Premium_Seguro",
+      "competidor_directo": [
+        "HONOR_MAGIC8_LITE"
+      ],
+      "precio_regular_2da": 850,
+      "precio_caza_ideal": 650,
+      "precio_caza_maximo": 720,
+      "precio_venta_objetivo": 850,
+      "liquidez_horas": 24,
+      "notas": "El rey de la gama media premium. Vende sin preguntas.",
+      "id": "SAMSUNG_A55_A56",
+      "activo": true
+    },
+    "HONOR_MAGIC5_LITE": {
+      "tipo": "Antiguo_Sobrevalorado",
+      "competidor_directo": [
+        "SAMSUNG_A36"
+      ],
+      "precio_regular_2da": 550,
+      "precio_caza_ideal": 400,
+      "precio_caza_maximo": 450,
+      "precio_venta_objetivo": 500,
+      "liquidez_horas": 48,
+      "notas": "No baja de 500 soles en reventa. Difícil sacarle margen hoy.",
+      "id": "HONOR_MAGIC5_LITE",
+      "activo": true
+    },
+    "HONOR_MAGIC6_LITE": {
+      "tipo": "Puente_Estatus",
+      "competidor_directo": [
+        "SAMSUNG_A36",
+        "REDMI_NOTE_15_BASE"
+      ],
+      "precio_regular_2da": 520,
+      "precio_caza_ideal": 380,
+      "precio_caza_maximo": 420,
+      "precio_venta_objetivo": 500,
+      "liquidez_horas": 24,
+      "notas": "Compra táctica obligatoria si está a 400 y 10/10. Mata las ventas del Magic5 Lite.",
+      "id": "HONOR_MAGIC6_LITE",
+      "activo": true
+    },
+    "HONOR_MAGIC7_LITE": {
+      "tipo": "Falso_Rico",
+      "competidor_directo": [
+        "SAMSUNG_A36",
+        "REDMI_NOTE_15_PRO"
+      ],
+      "precio_regular_2da": 600,
+      "precio_caza_ideal": 450,
+      "precio_caza_maximo": 485,
+      "precio_venta_objetivo": 550,
+      "liquidez_horas": 24,
+      "notas": "Si tiene tapa rajada, máximo pagar 340-350 para vender en 500. Color negro penaliza liquidez.",
+      "id": "HONOR_MAGIC7_LITE",
+      "activo": true,
+      "castigo_tapa_override": {
+        "precio_max_con_tapa_rajada": 350
+      },
+      "modificadores_color": [
+        {
+          "colores": [
+            "negro"
+          ],
+          "liquidez_horas_delta": 24,
+          "_asumido": true
+        }
+      ]
+    },
+    "HONOR_MAGIC8_LITE": {
+      "tipo": "Rey_de_la_Calle",
+      "competidor_directo": [
+        "SAMSUNG_A55"
+      ],
+      "precio_regular_2da": 750,
+      "precio_caza_ideal": 600,
+      "precio_caza_maximo": 630,
+      "precio_venta_objetivo": 720,
+      "liquidez_horas": 12,
+      "notas": "Tope en calle 700 a 900. Se vende solo por el diseño curvo.",
+      "id": "HONOR_MAGIC8_LITE",
+      "activo": true
+    },
+    "APPLE_IPHONE_TODOS": {
+      "tipo": "MANZANA_PROHIBIDA",
+      "competidor_directo": [
+        "NINGUNO"
+      ],
+      "precio_regular_2da": 0,
+      "precio_caza_ideal": 0,
+      "precio_caza_maximo": 0,
+      "precio_venta_objetivo": 0,
+      "liquidez_horas": 999,
+      "notas": "BANEADO DEL SISTEMA. Riesgo iCloud, baterías, clientes pesados.",
+      "id": "APPLE_IPHONE_TODOS",
+      "activo": false
+    }
+  }
+}

@@ -1,0 +1,38 @@
+export type VerdictColor = "VERDE" | "AMARILLO" | "ROJO";
+
+export interface CalcBreakdown {
+  ventaObjetivo: number;
+  cazaMaximo: number;
+  techoPorMargen: number;
+  techoBase: number;
+  castigos: { label: string; monto: number; enOferta?: number }[];
+  techoFinal: number;
+}
+
+export interface Verdict {
+  color: VerdictColor;
+  titulo: string;
+  motivos: string[];
+  reglaId: string; // which pipeline rule decided
+  ofertaInicial?: number;
+  techoCompra?: number;
+  margenEnOferta?: number;
+  margenEnPublicado?: number;
+  alertaLiquidez: boolean;
+  sinCaja: boolean;
+  guion?: { id: string; label: string; texto: string }[];
+  escalera?: number[];
+  checklist?: string[];
+  notaModelo?: string;
+  calculo?: CalcBreakdown;
+}
+
+export const abort = (reglaId: string, motivos: string[], extra: Partial<Verdict> = {}): Verdict => ({
+  color: "ROJO",
+  titulo: "ABORTAR",
+  motivos,
+  reglaId,
+  alertaLiquidez: false,
+  sinCaja: false,
+  ...extra,
+});

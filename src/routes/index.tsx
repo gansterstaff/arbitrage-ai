@@ -1,24 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { getContainer } from "@/config/container";
+import { TriageCockpit } from "@/adapters/primary/web/TriageCockpit";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const marketQuery = queryOptions({
+  queryKey: ["market"],
+  queryFn: () => getContainer().market.load(),
+  staleTime: Infinity,
+});
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Calculadora Táctica de Arbitraje — Smartphones S/" },
+      { name: "description", content: "Decide en segundos si comprar, negociar o abortar un smartphone de segunda mano en Marketplace Perú." },
+      { property: "og:title", content: "Calculadora Táctica de Arbitraje" },
+      { property: "og:description", content: "Veredicto instantáneo, escalera de ofertas y guiones de WhatsApp para revender smartphones en Perú." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(marketQuery);
+  },
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { data } = useSuspenseQuery(marketQuery);
+  return <TriageCockpit market={data} />;
 }

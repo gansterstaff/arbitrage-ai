@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Check, ChevronDown, Copy, Lock, Search, ShieldAlert, ShieldCheck, TriangleAlert, Wallet, XOctagon } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -8,14 +8,14 @@ import type { RiskFlags } from "@/core/domain/Deal";
 import type { Verdict, VerdictColor } from "@/core/domain/Verdict";
 import type { Triage } from "./useTriage";
 
-export const Label = ({ children, n }: { children: React.ReactNode; n?: string }) => (
+export const Label = ({ children, n }: { children: ReactNode; n?: string }) => (
   <div className="mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
     {n && <span className="text-primary">{n}</span>}
     {children}
   </div>
 );
 
-export const Panel = ({ className, children }: { className?: string; children: React.ReactNode }) => (
+export const Panel = ({ className, children }: { className?: string; children: ReactNode }) => (
   <section className={cn("rounded-md border border-border bg-card/80 p-4 backdrop-blur", className)}>{children}</section>
 );
 

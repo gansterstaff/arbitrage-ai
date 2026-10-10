@@ -5,7 +5,7 @@ export interface CalcBreakdown {
   cazaMaximo: number;
   techoPorMargen: number;
   techoBase: number;
-  castigos: { label: string; monto: number }[];
+  castigos: { label: string; monto: number; enOferta?: number }[];
   techoFinal: number;
 }
 

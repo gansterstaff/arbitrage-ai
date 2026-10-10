@@ -14,7 +14,7 @@ export const PricingPolicy = {
     if (deal.flags.tapaRajada) {
       if (m.castigo_tapa_override) {
         const next = Math.min(techo, m.castigo_tapa_override.precio_max_con_tapa_rajada);
-        castigos.push({ label: "Tapa rajada (tope del modelo)", monto: techo - next });
+        castigos.push({ label: "Tapa rajada (tope del modelo)", monto: techo - next, enOferta: cfg.castigo_tapa_rajada });
         techo = next;
       } else {
         castigos.push({ label: "Tapa rajada", monto: cfg.castigo_tapa_rajada });
@@ -28,7 +28,7 @@ export const PricingPolicy = {
     return { ventaObjetivo: venta, cazaMaximo: m.precio_caza_maximo, techoPorMargen, techoBase, castigos, techoFinal: techo };
   },
   ofertaInicial(m: PhoneModel, calc: CalcBreakdown): number {
-    const totalCastigos = calc.castigos.reduce((a, c) => a + c.monto, 0);
+    const totalCastigos = calc.castigos.reduce((a, c) => a + (c.enOferta ?? c.monto), 0);
     return Math.min(m.precio_caza_ideal - totalCastigos, calc.techoFinal);
   },
   techoNegociable(m: PhoneModel, market: MarketSnapshot): number {

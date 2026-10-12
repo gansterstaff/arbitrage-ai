@@ -16,6 +16,9 @@ export interface Verdict {
   reglaId: string; // which pipeline rule decided
   ofertaInicial?: number;
   techoCompra?: number;
+  ofertaGauge?: number; // opening offer shown on gauge for ROJO-inflated
+  limiteNegociable?: number; // above this = inflated
+  precioPublicado?: number;
   margenEnOferta?: number;
   margenEnPublicado?: number;
   alertaLiquidez: boolean;

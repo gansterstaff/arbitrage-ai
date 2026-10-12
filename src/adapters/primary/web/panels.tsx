@@ -216,6 +216,7 @@ export function VerdictHUD({ v, compact }: { v: Verdict | null; compact?: boolea
             ))}
           </ul>
         )}
+        {!compact && <PriceGauge v={v} />}
         {v.alertaLiquidez && (
           <div className="mt-3 flex items-center gap-2 rounded border border-wait/60 bg-wait/10 px-3 py-2 text-sm text-wait">
             <TriangleAlert className="h-4 w-4" /> Falta de liquidez para esta operación
@@ -235,6 +236,36 @@ export function VerdictHUD({ v, compact }: { v: Verdict | null; compact?: boolea
           <div className="mt-2 text-[11px] text-muted-foreground">Regla decisiva: {v.reglaId}</div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Visual price bar: where the listing sits vs. offer, ceiling and inflated threshold. */
+export function PriceGauge({ v }: { v: Verdict }) {
+  const oferta = v.ofertaInicial ?? v.ofertaGauge;
+  const { techoCompra: techo, limiteNegociable: lim, precioPublicado: p } = v;
+  if (oferta == null || techo == null || lim == null || p == null) return null;
+  const max = Math.max(lim * 1.15, p * 1.05);
+  const pct = (n: number) => `${Math.min(100, Math.max(0, (n / max) * 100))}%`;
+  return (
+    <div className="mt-6">
+      <div className="relative h-3 overflow-hidden rounded-full bg-muted">
+        <div className="absolute inset-y-0 left-0 bg-go/80" style={{ width: pct(techo) }} />
+        <div className="absolute inset-y-0 bg-wait/70" style={{ left: pct(techo), width: `calc(${pct(lim)} - ${pct(techo)})` }} />
+        <div className="absolute inset-y-0 right-0 bg-stop/70" style={{ left: pct(lim) }} />
+        <div className="absolute inset-y-0 w-0.5 bg-foreground/80" style={{ left: pct(oferta) }} />
+      </div>
+      <div className="relative h-8">
+        <div className="absolute -translate-x-1/2 text-center transition-all duration-500" style={{ left: pct(p) }}>
+          <div className="mx-auto h-0 w-0 border-x-[6px] border-b-[8px] border-x-transparent border-b-foreground" />
+          <div className="whitespace-nowrap font-mono text-[11px] font-semibold">{formatSoles(p)}</div>
+        </div>
+      </div>
+      <div className="flex justify-between font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        <span>Oferta {formatSoles(oferta)}</span>
+        <span className="text-go">Techo {formatSoles(techo)}</span>
+        <span className="text-stop">Inflado &gt; {formatSoles(lim)}</span>
+      </div>
     </div>
   );
 }

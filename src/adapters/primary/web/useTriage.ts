@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getContainer } from "@/config/container";
 import { emptyFlags, type Deal, type RiskFlags } from "@/core/domain/Deal";
-import type { MarketSnapshot } from "@/core/domain/PhoneModel";
+import { displayName, findColorModifier, type MarketSnapshot } from "@/core/domain/PhoneModel";
+import { useCapital } from "./stores";
 
 /** Primary-adapter state hook: holds UI input, delegates all math to the use case. */
 export function useTriage(market: MarketSnapshot) {
@@ -11,11 +12,9 @@ export function useTriage(market: MarketSnapshot) {
   const [precio, setPrecio] = useState("");
   const [flags, setFlags] = useState<RiskFlags>(emptyFlags);
   const [color, setColor] = useState<string | undefined>(undefined);
-  const [capital, setCapitalState] = useState<number | null>(null);
+  const capital = useCapital();
 
-  useEffect(() => setCapitalState(c.capital.get()), [c]);
-
-  const setCapital = (n: number) => setCapitalState(c.capital.set(n));
+  const setCapital = (n: number) => c.capital.set(n);
   const toggle = (k: keyof RiskFlags) => setFlags((f) => ({ ...f, [k]: !f[k] }));
   const pickModel = (id: string | null, free = "") => {
     setModeloId(id);
@@ -30,18 +29,14 @@ export function useTriage(market: MarketSnapshot) {
 
   const precioNum = Number(precio.replace(",", "."));
   const hasModel = modeloId !== null || textoLibre.trim().length > 0;
-  const verdict = useMemo(() => {
-    if (!hasModel || !(precioNum > 0)) return null;
-    const deal: Deal = {
-      modeloId,
-      textoLibre,
-      precioPublicado: precioNum,
-      capital: capital ?? 0,
-      flags,
-      ...(color ? { color } : {}),
-    };
-    return c.evaluation.evaluate(deal, market);
-  }, [c, market, modeloId, textoLibre, precioNum, capital, flags, color, hasModel]);
+  const deal: Deal | null = useMemo(
+    () =>
+      !hasModel || !(precioNum > 0)
+        ? null
+        : { modeloId, textoLibre, precioPublicado: precioNum, capital: capital ?? 0, flags, ...(color ? { color } : {}) },
+    [hasModel, precioNum, modeloId, textoLibre, capital, flags, color],
+  );
+  const verdict = useMemo(() => (deal ? c.evaluation.evaluate(deal, market) : null), [c, deal, market]);
 
   const last = useRef<string | null>(null);
   useEffect(() => {
@@ -51,7 +46,18 @@ export function useTriage(market: MarketSnapshot) {
   }, [verdict, c]);
 
   const model = modeloId ? market.market_graph[modeloId] : undefined;
-  return { modeloId, textoLibre, model, precio, setPrecio, flags, toggle, color, setColor, capital, setCapital, pickModel, reset, verdict, precioNum };
+
+  /** Log the current evaluation into the field record; optionally mark as bought. */
+  const save = (precioCompra?: number) => {
+    if (!deal || !verdict) return null;
+    const nombre = model ? displayName(model.id) : textoLibre || "No listado";
+    const venta = model ? (findColorModifier(model, color)?.precio_venta_objetivo ?? model.precio_venta_objetivo) : undefined;
+    const op = c.operations.logEvaluation(deal, verdict, nombre, venta);
+    if (precioCompra) c.operations.markBought(op.id, precioCompra);
+    return op;
+  };
+
+  return { modeloId, textoLibre, model, precio, setPrecio, flags, toggle, color, setColor, capital, setCapital, pickModel, reset, verdict, precioNum, save };
 }
 
 export type Triage = ReturnType<typeof useTriage>;

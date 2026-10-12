@@ -60,6 +60,9 @@ export class EvaluateDealUseCase implements IEvaluationUseCase {
           ...ctx,
           calculo,
           techoCompra: techo,
+          ofertaGauge: ofertaBase,
+          limiteNegociable: negociable,
+          precioPublicado: p,
         });
       v = {
         color: "AMARILLO",
@@ -78,6 +81,8 @@ export class EvaluateDealUseCase implements IEvaluationUseCase {
       };
     }
 
+    v.limiteNegociable = PricingPolicy.techoNegociable(m, market);
+    v.precioPublicado = p;
     // R9 capas de caja
     v.alertaLiquidez = techo > deal.capital;
     v.sinCaja = (v.ofertaInicial ?? 0) > deal.capital;

@@ -16,10 +16,11 @@ export class ManageCapitalUseCase implements ICapitalUseCase {
   adjust(delta: number) {
     return this.set(this.get() + delta);
   }
-  subscribe(cb: () => void) {
+  // Arrow property so it stays bound when passed to useSyncExternalStore.
+  subscribe = (cb: () => void) => {
     this.subs.add(cb);
     return () => {
       this.subs.delete(cb);
     };
-  }
+  };
 }

@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { getContainer } from "@/config/container";
 
 const noop = () => () => {};
@@ -18,5 +18,6 @@ export function usePreferences() {
 /** Capital; null during SSR/hydration. */
 export function useCapital() {
   const c = getContainer().capital;
-  return useSyncExternalStore<number | null>(c.subscribe ?? noop, () => c.get(), () => null);
+  const sub = useCallback((cb: () => void) => (c.subscribe ? c.subscribe.call(c, cb) : noop()), [c]);
+  return useSyncExternalStore<number | null>(sub, () => c.get(), () => null);
 }

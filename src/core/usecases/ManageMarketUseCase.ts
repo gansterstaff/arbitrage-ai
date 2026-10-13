@@ -1,6 +1,7 @@
 import type { MarketConfig, MarketSnapshot, PhoneModel } from "../domain/PhoneModel";
 import type { IMarketAdminUseCase } from "../ports/inbound/IMarketAdminUseCase";
 import type { IMarketRepository } from "../ports/outbound";
+import { VideoPolicy } from "../domain/policies/VideoPolicy";
 
 export class ManageMarketUseCase implements IMarketAdminUseCase {
   constructor(private repo: IMarketRepository) {}
@@ -16,7 +17,11 @@ export class ManageMarketUseCase implements IMarketAdminUseCase {
   }
 
   updateConfig(patch: Partial<MarketConfig>) {
-    this.save((m) => ({ ...m, config_global: { ...m.config_global, ...patch } }));
+    this.save((m) => {
+      const cfg = { ...m.config_global, ...patch };
+      if (patch.peso_video != null) cfg.peso_video = VideoPolicy.clampPeso(patch.peso_video, cfg);
+      return { ...m, config_global: cfg };
+    });
   }
 
   validate(p: PhoneModel): string[] {

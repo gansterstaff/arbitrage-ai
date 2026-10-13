@@ -73,7 +73,7 @@ export class EvaluateDealUseCase implements IEvaluationUseCase {
         techoCompra: techo,
         margenEnOferta: venta - ofertaBase,
         escalera: NegotiationPolicy.escalera(ofertaBase, techo, market.config_global.paso_escalera),
-        guion: NegotiationPolicy.guion(deal, m, market, ofertaBase),
+        guion: NegotiationPolicy.guion(deal, m, market, ofertaBase, calculo.video.ajuste !== 0 ? calculo.video : undefined),
         alertaLiquidez: false,
         sinCaja: false,
         calculo,

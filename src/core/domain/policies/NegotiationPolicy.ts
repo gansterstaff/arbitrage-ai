@@ -24,7 +24,7 @@ export const NegotiationPolicy = {
     return undefined;
   },
 
-  guion(deal: Deal, m: PhoneModel, market: MarketSnapshot, oferta: number) {
+  guion(deal: Deal, m: PhoneModel, market: MarketSnapshot, oferta: number, video?: { ajuste: number; resumen: string }) {
     const nombre = displayName(m.id);
     const lines = [
       {
@@ -46,6 +46,13 @@ export const NegotiationPolicy = {
         label: "Comparativa",
         texto: `Hay ${displayName(comp.id)} en buen estado alrededor de ${formatSoles(comp.precio_regular_2da)}.`,
       });
+    if (video && video.resumen) {
+      lines.push(
+        video.ajuste > 0
+          ? { id: "video", label: "Video (venta)", texto: `Para tu reventa: graba en ${video.resumen}. Hoy todos compran viendo videos, eso lo vende rápido.` }
+          : { id: "video", label: "Video", texto: `El video de este equipo no es de los mejores (${video.resumen}); por eso no puedo subir mucho más de ${formatSoles(oferta)}.` },
+      );
+    }
     lines.push({ id: "cierre", label: "Cierre", texto: "Si hoy te sirve, cerramos y listo. Si no, no hay problema." });
     return lines;
   },

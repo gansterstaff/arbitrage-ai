@@ -1,5 +1,5 @@
 {
-  "version": "2026.10.10-v2",
+  "version": "2026.10.13-v3",
   "config_global": {
     "margen_minimo": 70,
     "castigo_tapa_rajada": 60,
@@ -11,7 +11,32 @@
       "castigo_solo_un_chip",
       "techo_negociable_sobre_regular",
       "liquidez_comparador"
-    ]
+    ],
+    "peso_video": 0.27,
+    "peso_video_min": 0.25,
+    "peso_video_max": 0.3,
+    "video_score_neutro": 5,
+    "redondeo_soles": 10,
+    "video_puntos": {
+      "res": {
+        "4K": 5,
+        "1080p": 3,
+        "720p": 1
+      },
+      "fps": [
+        {
+          "min": 60,
+          "pts": 1.5
+        },
+        {
+          "min": 30,
+          "pts": 0.5
+        }
+      ],
+      "ois": 2.5,
+      "hdr": 1,
+      "tope": 10
+    }
   },
   "reglas_duras": {
     "pantalla_rajada": "ABORTAR",
@@ -41,7 +66,13 @@
       "activo": true,
       "checklist_obligatorio": [
         "cuenta_mi"
-      ]
+      ],
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "XIAOMI_REDMI_13C_14C_15C": {
       "tipo": "ANCLA_PROHIBIDO",
@@ -59,6 +90,12 @@
       "regla_ancla": {
         "umbral_publicado": 150,
         "ignora_liquidez": true
+      },
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
       }
     },
     "XIAOMI_REDMI_NOTE_15_BASE": {
@@ -73,7 +110,13 @@
       "liquidez_horas": 24,
       "notas": "Si está limpio, invertir de inmediato. Margen de 100 soles casi sin esfuerzo.",
       "id": "XIAOMI_REDMI_NOTE_15_BASE",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "XIAOMI_REDMI_NOTE_15_PRO": {
       "tipo": "Regateado",
@@ -97,7 +140,13 @@
           "precio_venta_objetivo": 640,
           "_nota": "punto medio de 630-650"
         }
-      ]
+      ],
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "POCO_M8_PRO": {
       "tipo": "Caza_Rapida",
@@ -111,7 +160,13 @@
       "liquidez_horas": 24,
       "notas": "Enfocar venta 100% en gaming (corre a 60 FPS). Rota en un día.",
       "id": "POCO_M8_PRO",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "POCO_X6_PRO_X7_PRO": {
       "tipo": "Nicho_Gamer_Alta_Gama",
@@ -125,7 +180,13 @@
       "liquidez_horas": 36,
       "notas": "Gamers desesperados pagan capricho si es serie X.",
       "id": "POCO_X6_PRO_X7_PRO",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "XIAOMI_13T_14T": {
       "tipo": "Gama_Alta_Barata",
@@ -139,7 +200,13 @@
       "liquidez_horas": 36,
       "notas": "Vender resaltando cámaras Leica y carga rápida.",
       "id": "XIAOMI_13T_14T",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "SAMSUNG_A26": {
       "tipo": "Cheque_Portador",
@@ -158,7 +225,13 @@
       "checklist_obligatorio": [
         "knox",
         "payjoy"
-      ]
+      ],
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "SAMSUNG_A27_A36": {
       "tipo": "Seguro_Rapido",
@@ -172,7 +245,13 @@
       "liquidez_horas": 24,
       "notas": "Fluidos, cero peros en la calle.",
       "id": "SAMSUNG_A27_A36",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "SAMSUNG_A55_A56": {
       "tipo": "Premium_Seguro",
@@ -186,7 +265,13 @@
       "liquidez_horas": 24,
       "notas": "El rey de la gama media premium. Vende sin preguntas.",
       "id": "SAMSUNG_A55_A56",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "HONOR_MAGIC5_LITE": {
       "tipo": "Antiguo_Sobrevalorado",
@@ -200,7 +285,13 @@
       "liquidez_horas": 48,
       "notas": "No baja de 500 soles en reventa. Difícil sacarle margen hoy.",
       "id": "HONOR_MAGIC5_LITE",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "HONOR_MAGIC6_LITE": {
       "tipo": "Puente_Estatus",
@@ -215,7 +306,13 @@
       "liquidez_horas": 24,
       "notas": "Compra táctica obligatoria si está a 400 y 10/10. Mata las ventas del Magic5 Lite.",
       "id": "HONOR_MAGIC6_LITE",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": false,
+        "hdr": true
+      }
     },
     "HONOR_MAGIC7_LITE": {
       "tipo": "Falso_Rico",
@@ -242,7 +339,13 @@
           "liquidez_horas_delta": 24,
           "_asumido": true
         }
-      ]
+      ],
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": "por_verificar"
+      }
     },
     "HONOR_MAGIC8_LITE": {
       "tipo": "Rey_de_la_Calle",
@@ -256,7 +359,34 @@
       "liquidez_horas": 12,
       "notas": "Tope en calle 700 a 900. Se vende solo por el diseño curvo.",
       "id": "HONOR_MAGIC8_LITE",
-      "activo": true
+      "activo": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
+    },
+    "INFINIX_HOT_60_PRO_PLUS": {
+      "tipo": "Retador_Economico",
+      "competidor_directo": [
+        "HONOR_MAGIC7_LITE"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 320,
+      "precio_caza_maximo": 360,
+      "precio_venta_objetivo": 430,
+      "liquidez_horas": 48,
+      "notas": "Precios provisionales (asumidos) a confirmar. Video por verificar.",
+      "id": "INFINIX_HOT_60_PRO_PLUS",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     },
     "APPLE_IPHONE_TODOS": {
       "tipo": "MANZANA_PROHIBIDA",
@@ -270,7 +400,13 @@
       "liquidez_horas": 999,
       "notas": "BANEADO DEL SISTEMA. Riesgo iCloud, baterías, clientes pesados.",
       "id": "APPLE_IPHONE_TODOS",
-      "activo": false
+      "activo": false,
+      "video": {
+        "max_res": "por_verificar",
+        "max_fps": "por_verificar",
+        "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
     }
   }
 }

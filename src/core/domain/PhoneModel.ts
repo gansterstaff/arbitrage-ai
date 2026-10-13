@@ -1,4 +1,5 @@
 // Pure domain entity: a phone model from the market graph. No UI imports.
+import type { VideoPoints, VideoSpec } from "./VideoSpec";
 
 export interface ColorModifier {
   colores: string[];
@@ -22,6 +23,7 @@ export interface PhoneModel {
   castigo_tapa_override?: { precio_max_con_tapa_rajada: number };
   modificadores_color?: ColorModifier[];
   penalizacion_solo_un_chip?: boolean;
+  video?: VideoSpec;
 }
 
 export interface MarketConfig {
@@ -32,6 +34,12 @@ export interface MarketConfig {
   liquidez_comparador: "<=" | "<";
   techo_negociable_sobre_regular: number;
   paso_escalera?: number;
+  peso_video?: number;
+  peso_video_min?: number;
+  peso_video_max?: number;
+  video_score_neutro?: number;
+  redondeo_soles?: number;
+  video_puntos?: VideoPoints;
 }
 
 export interface MarketSnapshot {

@@ -1,6 +1,7 @@
 import { RotateCcw } from "lucide-react";
 import type { MarketSnapshot } from "@/core/domain/PhoneModel";
 import { useTriage } from "./useTriage";
+import { NavTabs } from "./NavTabs";
 import { CapitalWidget, InspectionChecklist, Label, ModelPicker, OfferLadder, Panel, PriceInput, RiskSwitches, ScriptPanel, VerdictHUD } from "./panels";
 
 export function TriageCockpit({ market }: { market: MarketSnapshot }) {
@@ -31,7 +32,7 @@ export function TriageCockpit({ market }: { market: MarketSnapshot }) {
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
             <h1 className="font-mono text-sm font-bold uppercase tracking-[0.2em]">Arbitraje<span className="text-primary">.</span>tac</h1>
           </div>
-          <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">grafo v{market.version}</span>
+          <NavTabs />
           <div className="ml-auto flex items-center gap-1">
             <div className="hidden lg:block">
               <CapitalWidget t={t} compact />

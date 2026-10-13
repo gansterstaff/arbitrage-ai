@@ -225,8 +225,14 @@ export function VerdictHUD({ v, compact }: { v: Verdict | null; compact?: boolea
       </button>
       {open && v.calculo && (
         <div className="border-t border-border px-6 py-4 font-mono text-sm">
-          <Row k="Venta objetivo" v={formatSoles(v.calculo.ventaObjetivo)} />
-          <Row k="Caza máximo (JSON)" v={formatSoles(v.calculo.cazaMaximo)} />
+          <Row k="Venta objetivo base" v={formatSoles(v.calculo.ventaBase)} />
+          <Row
+            k={`Ajuste por video (peso ${Math.round(v.calculo.video.peso * 100)} %)${v.calculo.video.score != null ? ` · nota ${v.calculo.video.score}/10` : ""}`}
+            v={v.calculo.video.score == null ? "por verificar" : (v.calculo.video.ajuste >= 0 ? "+" : "−") + formatSoles(Math.abs(v.calculo.video.ajuste))}
+            className={v.calculo.video.ajuste > 0 ? "text-go" : v.calculo.video.ajuste < 0 ? "text-stop" : ""}
+          />
+          <Row k="Venta objetivo ajustada" v={formatSoles(v.calculo.ventaObjetivo)} />
+          <Row k="Caza máximo (+video)" v={formatSoles(v.calculo.cazaMaximo)} />
           <Row k="Venta − margen mínimo" v={formatSoles(v.calculo.techoPorMargen)} />
           <Row k="Techo base" v={formatSoles(v.calculo.techoBase)} />
           {v.calculo.castigos.map((c) => (

@@ -1,14 +1,18 @@
 import type { Deal } from "../Deal";
 import { findColorModifier, type MarketSnapshot, type PhoneModel } from "../PhoneModel";
 import type { CalcBreakdown } from "../Verdict";
+import { VideoPolicy } from "./VideoPolicy";
+import { videoHighlights } from "../VideoSpec";
 
 /** Rules 6-7: effective purchase ceiling and opening offer. */
 export const PricingPolicy = {
   techo(deal: Deal, m: PhoneModel, market: MarketSnapshot): CalcBreakdown {
     const cfg = market.config_global;
-    const venta = findColorModifier(m, deal.color)?.precio_venta_objetivo ?? m.precio_venta_objetivo;
+    const ventaBase = findColorModifier(m, deal.color)?.precio_venta_objetivo ?? m.precio_venta_objetivo;
+    const vr = VideoPolicy.evaluate(m.video, ventaBase, cfg);
+    const venta = ventaBase + vr.ajuste;
     const techoPorMargen = venta - cfg.margen_minimo;
-    const techoBase = Math.min(m.precio_caza_maximo, techoPorMargen);
+    const techoBase = Math.min(m.precio_caza_maximo + vr.ajuste, techoPorMargen);
     let techo = techoBase;
     const castigos: CalcBreakdown["castigos"] = [];
     if (deal.flags.tapaRajada) {
@@ -25,7 +29,7 @@ export const PricingPolicy = {
       castigos.push({ label: "Solo 1 chip", monto: cfg.castigo_solo_un_chip });
       techo -= cfg.castigo_solo_un_chip;
     }
-    return { ventaObjetivo: venta, cazaMaximo: m.precio_caza_maximo, techoPorMargen, techoBase, castigos, techoFinal: techo };
+    return { ventaObjetivo: venta, ventaBase, video: { ...vr, resumen: videoHighlights(m.video) }, cazaMaximo: m.precio_caza_maximo + vr.ajuste, techoPorMargen, techoBase, castigos, techoFinal: techo };
   },
   ofertaInicial(m: PhoneModel, calc: CalcBreakdown): number {
     const totalCastigos = calc.castigos.reduce((a, c) => a + (c.enOferta ?? c.monto), 0);

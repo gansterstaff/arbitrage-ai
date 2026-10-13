@@ -3,6 +3,8 @@ import { EvaluateDealUseCase } from "@/core/usecases/EvaluateDealUseCase";
 import { ManageCapitalUseCase } from "@/core/usecases/ManageCapitalUseCase";
 import { ManageOperationsUseCase } from "@/core/usecases/ManageOperationsUseCase";
 import { ManageMarketUseCase } from "@/core/usecases/ManageMarketUseCase";
+import { CompareDealsUseCase } from "@/core/usecases/CompareDealsUseCase";
+import type { ICompareUseCase } from "@/core/ports/inbound/ICompareUseCase";
 import { LocalJsonMarketAdapter } from "@/adapters/secondary/LocalJsonMarketAdapter";
 import { LocalStorageAdapter } from "@/adapters/secondary/LocalStorageAdapter";
 import { BrowserHapticAdapter } from "@/adapters/secondary/BrowserHapticAdapter";
@@ -21,6 +23,7 @@ export interface Container {
   market: IMarketRepository;
   marketAdmin: IMarketAdminUseCase;
   evaluation: IEvaluationUseCase;
+  compare: ICompareUseCase;
   capital: ICapitalUseCase;
   operationsRepo: IOperationsRepository;
   operations: IOperationsUseCase;
@@ -36,10 +39,12 @@ export function getContainer(): Container {
     const preferences = new LocalStoragePreferencesAdapter();
     const capital = new ManageCapitalUseCase(new LocalStorageAdapter(), 10000);
     const operationsRepo = new LocalStorageOperationsAdapter();
+    const evaluation = new EvaluateDealUseCase();
     instance = {
+      compare: new CompareDealsUseCase(evaluation),
       market,
       marketAdmin: new ManageMarketUseCase(market),
-      evaluation: new EvaluateDealUseCase(),
+      evaluation,
       capital,
       operationsRepo,
       operations: new ManageOperationsUseCase(operationsRepo, capital, preferences, new BrowserClockAdapter()),

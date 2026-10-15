@@ -1,7 +1,8 @@
-import { RotateCcw } from "lucide-react";
+import { useState } from "react";
+import { BookmarkPlus, Check, RotateCcw, ShoppingCart } from "lucide-react";
 import type { MarketSnapshot } from "@/core/domain/PhoneModel";
 import { useTriage } from "./useTriage";
-import { NavTabs } from "./NavTabs";
+import { Brand, NavTabs } from "./NavTabs";
 import { CapitalWidget, InspectionChecklist, Label, ModelPicker, OfferLadder, Panel, PriceInput, RiskSwitches, ScriptPanel, VerdictHUD } from "./panels";
 
 export function TriageCockpit({ market }: { market: MarketSnapshot }) {
@@ -28,10 +29,7 @@ export function TriageCockpit({ market }: { market: MarketSnapshot }) {
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-            <h1 className="font-mono text-sm font-bold uppercase tracking-[0.2em]">Arbitraje<span className="text-primary">.</span>tac</h1>
-          </div>
+          <Brand />
           <NavTabs />
           <div className="ml-auto flex items-center gap-1">
             <div className="hidden lg:block">
@@ -65,6 +63,7 @@ export function TriageCockpit({ market }: { market: MarketSnapshot }) {
             <Label n="03">Riesgos detectados</Label>
             <RiskSwitches t={t} />
           </Panel>
+          <SaveBar t={t} />
           <div className="space-y-4 lg:hidden">{tactical}</div>
           <Panel className="lg:hidden">
             <Label n="▸">Inspección física</Label>
@@ -85,5 +84,37 @@ export function TriageCockpit({ market }: { market: MarketSnapshot }) {
         </div>
       </main>
     </div>
+  );
+}
+
+function SaveBar({ t }: { t: ReturnType<typeof useTriage> }) {
+  const [done, setDone] = useState<string | null>(null);
+  const [compra, setCompra] = useState("");
+  const v = t.verdict;
+  if (!v) return null;
+  const sugerido = v.ofertaInicial ?? t.precioNum;
+  const flash = (m: string) => {
+    setDone(m);
+    setTimeout(() => setDone(null), 2000);
+  };
+  return (
+    <Panel>
+      <Label n="04">Registrar</Label>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <button onClick={() => { t.save(); flash("Guardado en el historial"); }} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md border border-border text-sm font-medium hover:border-primary hover:text-primary">
+          <BookmarkPlus className="h-4 w-4" /> Guardar
+        </button>
+        <div className="flex flex-[2] gap-2">
+          <div className="flex flex-1 items-center rounded-md border border-input bg-background focus-within:border-primary">
+            <span className="pl-3 font-mono text-xs text-muted-foreground">S/</span>
+            <input inputMode="decimal" value={compra} placeholder={String(sugerido)} onChange={(e) => setCompra(e.target.value.replace(/[^\d.,]/g, ""))} className="h-12 w-full min-w-0 bg-transparent px-2 font-mono outline-none" />
+          </div>
+          <button onClick={() => { const n = Number(compra.replace(",", ".")) || sugerido; t.save(n); setCompra(""); flash("Agregado al inventario"); }} className="inline-flex min-h-12 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            <ShoppingCart className="h-4 w-4" /> Lo compré
+          </button>
+        </div>
+      </div>
+      {done && <p className="mt-2 flex items-center gap-1.5 text-sm text-go"><Check className="h-4 w-4" /> {done}</p>}
+    </Panel>
   );
 }

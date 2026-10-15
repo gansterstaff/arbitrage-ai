@@ -10,11 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AjustesRouteImport } from './routes/ajustes'
 import { Route as CompararRouteImport } from './routes/comparar'
+import { Route as GananciasRouteImport } from './routes/ganancias'
+import { Route as HistorialRouteImport } from './routes/historial'
+import { Route as InventarioRouteImport } from './routes/inventario'
+import { Route as PreciosRouteImport } from './routes/precios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AjustesRoute = AjustesRouteImport.update({
+  id: '/ajustes',
+  path: '/ajustes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompararRoute = CompararRouteImport.update({
@@ -22,31 +32,93 @@ const CompararRoute = CompararRouteImport.update({
   path: '/comparar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GananciasRoute = GananciasRouteImport.update({
+  id: '/ganancias',
+  path: '/ganancias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistorialRoute = HistorialRouteImport.update({
+  id: '/historial',
+  path: '/historial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventarioRoute = InventarioRouteImport.update({
+  id: '/inventario',
+  path: '/inventario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreciosRoute = PreciosRouteImport.update({
+  id: '/precios',
+  path: '/precios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
   '/comparar': typeof CompararRoute
+  '/ganancias': typeof GananciasRoute
+  '/historial': typeof HistorialRoute
+  '/inventario': typeof InventarioRoute
+  '/precios': typeof PreciosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
   '/comparar': typeof CompararRoute
+  '/ganancias': typeof GananciasRoute
+  '/historial': typeof HistorialRoute
+  '/inventario': typeof InventarioRoute
+  '/precios': typeof PreciosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
   '/comparar': typeof CompararRoute
+  '/ganancias': typeof GananciasRoute
+  '/historial': typeof HistorialRoute
+  '/inventario': typeof InventarioRoute
+  '/precios': typeof PreciosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/comparar'
+  fullPaths:
+    | '/'
+    | '/ajustes'
+    | '/comparar'
+    | '/ganancias'
+    | '/historial'
+    | '/inventario'
+    | '/precios'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/comparar'
-  id: '__root__' | '/' | '/comparar'
+  to:
+    | '/'
+    | '/ajustes'
+    | '/comparar'
+    | '/ganancias'
+    | '/historial'
+    | '/inventario'
+    | '/precios'
+  id:
+    | '__root__'
+    | '/'
+    | '/ajustes'
+    | '/comparar'
+    | '/ganancias'
+    | '/historial'
+    | '/inventario'
+    | '/precios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AjustesRoute: typeof AjustesRoute
   CompararRoute: typeof CompararRoute
+  GananciasRoute: typeof GananciasRoute
+  HistorialRoute: typeof HistorialRoute
+  InventarioRoute: typeof InventarioRoute
+  PreciosRoute: typeof PreciosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ajustes': {
+      id: '/ajustes'
+      path: '/ajustes'
+      fullPath: '/ajustes'
+      preLoaderRoute: typeof AjustesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/comparar': {
       id: '/comparar'
       path: '/comparar'
@@ -65,12 +144,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompararRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ganancias': {
+      id: '/ganancias'
+      path: '/ganancias'
+      fullPath: '/ganancias'
+      preLoaderRoute: typeof GananciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historial': {
+      id: '/historial'
+      path: '/historial'
+      fullPath: '/historial'
+      preLoaderRoute: typeof HistorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventario': {
+      id: '/inventario'
+      path: '/inventario'
+      fullPath: '/inventario'
+      preLoaderRoute: typeof InventarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/precios': {
+      id: '/precios'
+      path: '/precios'
+      fullPath: '/precios'
+      preLoaderRoute: typeof PreciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AjustesRoute: AjustesRoute,
   CompararRoute: CompararRoute,
+  GananciasRoute: GananciasRoute,
+  HistorialRoute: HistorialRoute,
+  InventarioRoute: InventarioRoute,
+  PreciosRoute: PreciosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -5,7 +5,7 @@ import { formatSoles } from "@/core/domain/Money";
 import { displayName, type MarketSnapshot } from "@/core/domain/PhoneModel";
 import type { CompareCandidate } from "@/core/ports/inbound/ICompareUseCase";
 import { cn } from "@/lib/utils";
-import { NavTabs } from "./NavTabs";
+import { Brand, NavTabs } from "./NavTabs";
 import { Label, Panel } from "./panels";
 import { useCapital } from "./stores";
 

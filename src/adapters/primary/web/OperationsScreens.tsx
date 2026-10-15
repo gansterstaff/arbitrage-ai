@@ -15,7 +15,7 @@ const ESTADO: Record<OperationStatus, string> = { evaluado: "Evaluado", en_stock
 const num = (s: string) => Number(s.replace(",", ".")) || 0;
 const fecha = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("es-PE", { day: "2-digit", month: "short" }) : "—");
 
-function PriceAction({ label, initial, onOk, primary }: { label: string; initial?: number; onOk: (n: number) => void; primary?: boolean }) {
+function PriceAction({ label, initial, onOk, primary }: { label: string; initial?: number | undefined; onOk: (n: number) => void; primary?: boolean }) {
   const [v, setV] = useState(initial ? String(initial) : "");
   return (
     <div className="flex gap-2">

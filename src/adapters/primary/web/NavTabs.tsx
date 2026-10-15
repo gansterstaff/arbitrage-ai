@@ -16,7 +16,7 @@ const TABS = [
 export function NavTabs() {
   const prefs = usePreferences();
   useEffect(() => {
-    document.documentElement.dataset.accent = prefs.acento;
+    document.documentElement.dataset["accent"] = prefs.acento;
   }, [prefs.acento]);
   const base = "flex min-h-10 shrink-0 items-center gap-1.5 rounded px-3 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors";
   return (

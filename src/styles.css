@@ -126,3 +126,9 @@
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+[data-accent="verde"] { --primary: oklch(0.82 0.2 150); }
+[data-accent="magenta"] { --primary: oklch(0.72 0.24 340); }
+[data-accent="ambar"] { --primary: oklch(0.83 0.17 75); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

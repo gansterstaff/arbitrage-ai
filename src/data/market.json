@@ -1,5 +1,5 @@
 {
-  "version": "2026.10.13-v3",
+  "version": "2026.10.26-v4",
   "config_global": {
     "margen_minimo": 70,
     "castigo_tapa_rajada": 60,
@@ -21,7 +21,8 @@
       "res": {
         "4K": 5,
         "1080p": 3,
-        "720p": 1
+        "720p": 1,
+        "1440p": 4
       },
       "fps": [
         {
@@ -162,9 +163,9 @@
       "id": "POCO_M8_PRO",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
         "hdr": "por_verificar"
       }
     },
@@ -182,9 +183,9 @@
       "id": "POCO_X6_PRO_X7_PRO",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
         "hdr": "por_verificar"
       }
     },
@@ -227,8 +228,8 @@
         "payjoy"
       ],
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
+        "max_res": "4K",
+        "max_fps": 30,
         "ois": "por_verificar",
         "hdr": "por_verificar"
       }
@@ -247,10 +248,10 @@
       "id": "SAMSUNG_A27_A36",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": true
       }
     },
     "SAMSUNG_A55_A56": {
@@ -267,10 +268,10 @@
       "id": "SAMSUNG_A55_A56",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": true
       }
     },
     "HONOR_MAGIC5_LITE": {
@@ -361,9 +362,9 @@
       "id": "HONOR_MAGIC8_LITE",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
         "hdr": "por_verificar"
       }
     },
@@ -377,14 +378,13 @@
       "precio_caza_maximo": 360,
       "precio_venta_objetivo": 430,
       "liquidez_horas": 48,
-      "notas": "Precios provisionales (asumidos) a confirmar. Video por verificar.",
+      "notas": "Video verificado: 1440p30 sin OIS. Precios provisionales a confirmar en calle.",
       "id": "INFINIX_HOT_60_PRO_PLUS",
       "activo": true,
-      "_asumido": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
+        "max_res": "1440p",
+        "max_fps": 30,
+        "ois": false,
         "hdr": "por_verificar"
       }
     },
@@ -405,6 +405,177 @@
         "max_res": "por_verificar",
         "max_fps": "por_verificar",
         "ois": "por_verificar",
+        "hdr": "por_verificar"
+      }
+    },
+    "HONOR_400": {
+      "tipo": "Camara_Pro",
+      "competidor_directo": [
+        "SAMSUNG_A55_A56",
+        "HONOR_MAGIC8_LITE"
+      ],
+      "precio_regular_2da": 950,
+      "precio_caza_ideal": 700,
+      "precio_caza_maximo": 760,
+      "precio_venta_objetivo": 900,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle. Cámara con 4K y OIS; vender resaltando foto/video.",
+      "id": "HONOR_400",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "4K",
+        "max_fps": "por_verificar",
+        "ois": true,
+        "hdr": "por_verificar"
+      }
+    },
+    "HONOR_X8C": {
+      "tipo": "Seguro_Rapido",
+      "competidor_directo": [
+        "SAMSUNG_A27_A36"
+      ],
+      "precio_regular_2da": 550,
+      "precio_caza_ideal": 380,
+      "precio_caza_maximo": 420,
+      "precio_venta_objetivo": 520,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle. AMOLED y OIS; venta fácil por diseño.",
+      "id": "HONOR_X8C",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": "por_verificar"
+      }
+    },
+    "HONOR_400_LITE": {
+      "tipo": "Cuidado_Nombre",
+      "competidor_directo": [
+        "SAMSUNG_A27_A36",
+        "REDMI_NOTE_15_BASE"
+      ],
+      "precio_regular_2da": 550,
+      "precio_caza_ideal": 350,
+      "precio_caza_maximo": 400,
+      "precio_venta_objetivo": 500,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle. No pagar prima por el nombre 400: video débil (1080p sin OIS).",
+      "id": "HONOR_400_LITE",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": "por_verificar"
+      }
+    },
+    "SAMSUNG_A54": {
+      "tipo": "Premium_Seguro",
+      "competidor_directo": [
+        "SAMSUNG_A55_A56"
+      ],
+      "precio_regular_2da": 750,
+      "precio_caza_ideal": 620,
+      "precio_caza_maximo": 680,
+      "precio_venta_objetivo": 800,
+      "liquidez_horas": 24,
+      "notas": "Ancla real en seminuevos de Perú: 879-999 en vendedores locales. No comprar cerca de ese techo.",
+      "id": "SAMSUNG_A54",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": true
+      }
+    },
+    "MOTOROLA_G85": {
+      "tipo": "Seguro_Rapido",
+      "competidor_directo": [
+        "SAMSUNG_A27_A36"
+      ],
+      "precio_regular_2da": 600,
+      "precio_caza_ideal": 420,
+      "precio_caza_maximo": 470,
+      "precio_venta_objetivo": 580,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle. Vender por OLED y OIS, no por video 4K (1080p). Ojo pantalla curva.",
+      "id": "MOTOROLA_G85",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": "por_verificar"
+      }
+    },
+    "MOTOROLA_EDGE_60": {
+      "tipo": "Gama_Alta_Barata",
+      "competidor_directo": [
+        "XIAOMI_13T_14T"
+      ],
+      "precio_regular_2da": 900,
+      "precio_caza_ideal": 680,
+      "precio_caza_maximo": 730,
+      "precio_venta_objetivo": 850,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle. 4K30 con OIS. Confirmar el modelo exacto (no confundir con Edge 60 Fusion).",
+      "id": "MOTOROLA_EDGE_60",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": "por_verificar"
+      }
+    },
+    "SAMSUNG_A17": {
+      "tipo": "Cheque_Portador",
+      "competidor_directo": [
+        "XIAOMI_REDMI_13C_14C_15C"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 280,
+      "precio_caza_maximo": 330,
+      "precio_venta_objetivo": 420,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle. Confirmar si es 4G o 5G antes de regatear.",
+      "id": "SAMSUNG_A17",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": "por_verificar"
+      }
+    },
+    "REDMI_NOTE_14_PRO_5G": {
+      "tipo": "Regateado",
+      "competidor_directo": [
+        "POCO_X6_PRO_X7_PRO",
+        "HONOR_MAGIC7_LITE"
+      ],
+      "precio_regular_2da": 700,
+      "precio_caza_ideal": 500,
+      "precio_caza_maximo": 560,
+      "precio_venta_objetivo": 680,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle. 4K con OIS. Ojo: las promos de nuevo (S/ 1,075) pisan el techo de reventa.",
+      "id": "REDMI_NOTE_14_PRO_5G",
+      "activo": true,
+      "_asumido": true,
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
         "hdr": "por_verificar"
       }
     }

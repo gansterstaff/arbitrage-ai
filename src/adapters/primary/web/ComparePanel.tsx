@@ -7,6 +7,7 @@ import type { CompareCandidate } from "@/core/ports/inbound/ICompareUseCase";
 import { cn } from "@/lib/utils";
 import { Brand, NavTabs } from "./NavTabs";
 import { Label, Panel } from "./panels";
+import { ModelPicker } from "./ModelPicker";
 import { useCapital } from "./stores";
 
 interface Slot {
@@ -77,17 +78,7 @@ export function ComparePanel({ market }: { market: MarketSnapshot }) {
                   </button>
                 )}
                 <Label n={String(i + 1).padStart(2, "0")}>{win ? "Ganador" : "Candidato"}</Label>
-                <select
-                  value={s.modeloId}
-                  onChange={(e) => set(i, { modeloId: e.target.value })}
-                  className="mb-2 h-12 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-primary"
-                >
-                  {models.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {displayName(m.id)}
-                    </option>
-                  ))}
-                </select>
+                <ModelPicker models={models} value={s.modeloId} onChange={(id) => set(i, { modeloId: id })} />
                 <div className="mb-4 flex gap-2">
                   <div className="flex flex-1 items-center rounded-md border border-input bg-background focus-within:border-primary">
                     <span className="pl-3 font-mono text-muted-foreground">S/</span>

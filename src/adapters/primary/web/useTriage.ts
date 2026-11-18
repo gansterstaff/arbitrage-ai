@@ -14,18 +14,6 @@ export function useTriage(market: MarketSnapshot) {
   const [color, setColor] = useState<string | undefined>(undefined);
   const capital = useCapital();
 
-  // Prefill from "Volver a evaluar" link (?m=MODEL&p=PRICE).
-  useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
-    const m = sp.get("m");
-    if (m && market.market_graph[m]) {
-      setModeloId(m);
-      setPrecio(sp.get("p") ?? "");
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const setCapital = (n: number) => c.capital.set(n);
   const toggle = (k: keyof RiskFlags) => setFlags((f) => ({ ...f, [k]: !f[k] }));
   const pickModel = (id: string | null, free = "") => {
@@ -52,10 +40,20 @@ export function useTriage(market: MarketSnapshot) {
 
   const last = useRef<string | null>(null);
   useEffect(() => {
+    // Prefill from "Volver a evaluar" without adding another hook to this
+    // long-lived cockpit component (important for React Fast Refresh).
+    const sp = new URLSearchParams(window.location.search);
+    const m = sp.get("m");
+    if (m && market.market_graph[m]) {
+      setModeloId(m);
+      setPrecio(sp.get("p") ?? "");
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+
     const key = verdict ? verdict.color : null;
-    if (key && key !== last.current) c.haptics.pulse(verdict!.color);
+    if (key && key !== last.current && verdict) c.haptics.pulse(verdict.color);
     last.current = key;
-  }, [verdict, c]);
+  }, [verdict, c, market]);
 
   const model = modeloId ? market.market_graph[modeloId] : undefined;
 

@@ -14,6 +14,18 @@ export function useTriage(market: MarketSnapshot) {
   const [color, setColor] = useState<string | undefined>(undefined);
   const capital = useCapital();
 
+  // Prefill from "Volver a evaluar" link (?m=MODEL&p=PRICE).
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const m = sp.get("m");
+    if (m && market.market_graph[m]) {
+      setModeloId(m);
+      setPrecio(sp.get("p") ?? "");
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const setCapital = (n: number) => c.capital.set(n);
   const toggle = (k: keyof RiskFlags) => setFlags((f) => ({ ...f, [k]: !f[k] }));
   const pickModel = (id: string | null, free = "") => {

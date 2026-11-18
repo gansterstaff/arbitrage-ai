@@ -5,7 +5,9 @@ import { emptyFlags, type RiskFlags } from "../domain/Deal";
 import type { MarketSnapshot } from "../domain/PhoneModel";
 
 const uc = new EvaluateDealUseCase();
-const M = market as unknown as MarketSnapshot;
+// T1–T15 son casos previos al factor video: se evalúan con peso_video 0.
+const M0 = market as unknown as MarketSnapshot;
+const M: MarketSnapshot = { ...M0, config_global: { ...M0.config_global, peso_video: 0 } };
 const ev = (id: string | null, p: number, o: { flags?: Partial<RiskFlags>; color?: string; capital?: number; text?: string } = {}) =>
   uc.evaluate(
     { modeloId: id, precioPublicado: p, capital: o.capital ?? 10000, flags: { ...emptyFlags(), ...o.flags }, ...(o.color ? { color: o.color } : {}), ...(o.text ? { textoLibre: o.text } : {}) },

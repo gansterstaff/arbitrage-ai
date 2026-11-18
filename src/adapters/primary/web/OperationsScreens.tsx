@@ -8,7 +8,8 @@ import { StatsPolicy } from "@/core/domain/policies/StatsPolicy";
 import { cn } from "@/lib/utils";
 import { Shell, btn, btnPrimary, download, input } from "./NavTabs";
 import { Label, Panel } from "./panels";
-import { useCapital, useOperations } from "./stores";
+import { useCapital, useMarket, useOperations } from "./stores";
+import { useNavigate } from "@tanstack/react-router";
 
 const TONE = { VERDE: "text-go", AMARILLO: "text-wait", ROJO: "text-stop" } as const;
 const ESTADO: Record<OperationStatus, string> = { evaluado: "Evaluado", en_stock: "En venta", vendido: "Vendido", descartado: "Descartado" };
@@ -35,6 +36,7 @@ export function InventoryScreen() {
   const ops = useOperations();
   const capital = useCapital();
   const c = getContainer().operations;
+  const market = useMarket();
   const stock = ops.filter((o) => o.estado === "en_stock");
   const s = StatsPolicy.compute(ops);
   return (
@@ -51,8 +53,11 @@ export function InventoryScreen() {
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {stock.map((o) => {
             const h = hoursBetween(o.compradoEn, new Date().toISOString()) ?? 0;
+            const liq = o.modeloId ? market.market_graph[o.modeloId]?.liquidez_horas : undefined;
+            const frio = liq != null && h > liq;
             return (
-              <Panel key={o.id}>
+              <Panel key={o.id} className={frio ? "border-wait" : ""}>
+                {frio && <div className="mb-2 rounded border border-wait/50 bg-wait/10 px-2 py-1 text-xs text-wait">Se está enfriando: lleva más de {liq} h en venta. Considera bajar el precio.</div>}
                 <div className="mb-1 flex items-start justify-between gap-2">
                   <div className="font-mono font-bold">{o.modeloNombre}</div>
                   <span className="font-mono text-xs text-muted-foreground">{h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} d`}</span>
@@ -78,7 +83,8 @@ export function HistoryScreen() {
   const c = getContainer().operations;
   const [filtro, setFiltro] = useState<OperationStatus | "todos">("todos");
   const [open, setOpen] = useState<string | null>(null);
-  const list = filtro === "todos" ? ops : ops.filter((o) => o.estado === filtro);
+  const [q, setQ] = useState("");
+  const list = (filtro === "todos" ? ops : ops.filter((o) => o.estado === filtro)).filter((o) => o.modeloNombre.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <Shell
       title="Historial"
@@ -89,6 +95,7 @@ export function HistoryScreen() {
         </button>
       }
     >
+      <input className={input} placeholder="Buscar modelo…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="no-scrollbar flex gap-2 overflow-x-auto">
         {(["todos", "evaluado", "en_stock", "vendido", "descartado"] as const).map((f) => (
           <button key={f} onClick={() => setFiltro(f)} className={cn("min-h-10 shrink-0 rounded-full border px-4 text-sm", filtro === f ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground")}>
@@ -121,10 +128,16 @@ export function HistoryScreen() {
 function OpDetail({ o }: { o: Operation }) {
   const c = getContainer().operations;
   const [notas, setNotas] = useState(o.notas ?? "");
+  const navigate = useNavigate();
   const gan = o.precioVenta != null && o.precioCompra != null ? o.precioVenta - o.precioCompra : null;
   return (
     <div className="grid gap-4 bg-background/40 px-4 py-4 md:grid-cols-2">
       <dl className="space-y-1 font-mono text-sm">
+        {o.modeloId && (
+          <button className={cn(btn, "mb-2")} onClick={() => navigate({ to: "/", search: { m: o.modeloId!, p: o.precioPublicado } as never })}>
+            Volver a evaluar
+          </button>
+        )}
         <Row k="Publicado" v={formatSoles(o.precioPublicado)} />
         <Row k="Oferta sugerida" v={o.ofertaSugerida ? formatSoles(o.ofertaSugerida) : "—"} />
         <Row k="Techo" v={o.techo ? formatSoles(o.techo) : "—"} />

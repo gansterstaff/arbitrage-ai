@@ -56,6 +56,9 @@ export function PricesScreen() {
           <button className={btnPrimary} onClick={() => { setErr([]); setEdit(blank()); }}>
             <Plus className="h-4 w-4" /> Modelo
           </button>
+          <button className={btn} onClick={() => { void navigator.clipboard?.writeText(researchPrompt(market.version)); }}>
+            Copiar prompt de investigación
+          </button>
           <button className={btn} onClick={() => download("market.json", admin.exportJson(), "application/json")}>
             <Download className="h-4 w-4" /> Exportar
           </button>
@@ -229,3 +232,20 @@ const Toggle = ({ label, desc, on, set }: { label: string; desc: string; on: boo
     <Switch checked={on} onCheckedChange={set} />
   </label>
 );
+
+function researchPrompt(version: string): string {
+  return `Eres analista de reventa de smartphones de segunda mano en Perú (moneda S/).
+Investiga Facebook Marketplace Lima y MercadoLibre Perú (últimos 30 días) y propón hasta 8 modelos Android "ganadores" para arbitraje.
+Reglas: solo Android; NUNCA iPhone (riesgo iCloud); prioriza liquidez < 48 h y margen >= S/ 70.
+Devuelve SOLO un objeto JSON para "market_graph" (catálogo actual: ${version}). Cada modelo:
+{
+  "ID_EN_MAYUSCULAS": {
+    "id": "ID_EN_MAYUSCULAS", "tipo": "gama_media", "activo": true, "competidor_directo": [],
+    "precio_regular_2da": 0, "precio_caza_ideal": 0, "precio_caza_maximo": 0, "precio_venta_objetivo": 0,
+    "liquidez_horas": 48, "notas": "fuentes y fecha",
+    "video": { "max_res": "4K|1440p|1080p|720p", "max_fps": 30, "ois": true, "hdr": "por_verificar" },
+    "_asumido": true
+  }
+}
+Usa "por_verificar" en datos de video sin fuente y "_asumido": true si el precio no está confirmado con anuncios reales.`;
+}

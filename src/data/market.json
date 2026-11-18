@@ -1,5 +1,5 @@
 {
-  "version": "2026.10.26-v4",
+  "version": "2026.11.18-v5",
   "config_global": {
     "margen_minimo": 70,
     "castigo_tapa_rajada": 60,
@@ -69,10 +69,10 @@
         "cuenta_mi"
       ],
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
       }
     },
     "XIAOMI_REDMI_13C_14C_15C": {
@@ -93,10 +93,10 @@
         "ignora_liquidez": true
       },
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
       }
     },
     "XIAOMI_REDMI_NOTE_15_BASE": {
@@ -113,10 +113,10 @@
       "id": "XIAOMI_REDMI_NOTE_15_BASE",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
       }
     },
     "XIAOMI_REDMI_NOTE_15_PRO": {
@@ -143,10 +143,10 @@
         }
       ],
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
       }
     },
     "POCO_M8_PRO": {
@@ -203,10 +203,10 @@
       "id": "XIAOMI_13T_14T",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
       }
     },
     "SAMSUNG_A26": {
@@ -288,10 +288,10 @@
       "id": "HONOR_MAGIC5_LITE",
       "activo": true,
       "video": {
-        "max_res": "por_verificar",
-        "max_fps": "por_verificar",
-        "ois": "por_verificar",
-        "hdr": "por_verificar"
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
       }
     },
     "HONOR_MAGIC6_LITE": {
@@ -578,6 +578,820 @@
         "ois": true,
         "hdr": "por_verificar"
       }
+    },
+    "XIAOMI_REDMI_NOTE_13_4G": {
+      "id": "XIAOMI_REDMI_NOTE_13_4G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "MOTOROLA_G54_5G",
+        "XIAOMI_REDMI_NOTE_15_BASE"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 260,
+      "precio_caza_maximo": 330,
+      "precio_venta_objetivo": 410,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_13_5G": {
+      "id": "XIAOMI_REDMI_NOTE_13_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "HONOR_MAGIC5_LITE",
+        "HONOR_MAGIC6_LITE"
+      ],
+      "precio_regular_2da": 550,
+      "precio_caza_ideal": 350,
+      "precio_caza_maximo": 420,
+      "precio_venta_objetivo": 500,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_13_PRO_4G": {
+      "id": "XIAOMI_REDMI_NOTE_13_PRO_4G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "MOTOROLA_G85",
+        "SAMSUNG_A34_5G"
+      ],
+      "precio_regular_2da": 620,
+      "precio_caza_ideal": 420,
+      "precio_caza_maximo": 490,
+      "precio_venta_objetivo": 580,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_13_PRO_5G": {
+      "id": "XIAOMI_REDMI_NOTE_13_PRO_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_F5",
+        "SAMSUNG_A35_5G"
+      ],
+      "precio_regular_2da": 750,
+      "precio_caza_ideal": 520,
+      "precio_caza_maximo": 600,
+      "precio_venta_objetivo": 700,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_13_PRO_PLUS_5G": {
+      "id": "XIAOMI_REDMI_NOTE_13_PRO_PLUS_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_13T_14T",
+        "HONOR_400"
+      ],
+      "precio_regular_2da": 980,
+      "precio_caza_ideal": 700,
+      "precio_caza_maximo": 800,
+      "precio_venta_objetivo": 920,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_14_4G": {
+      "id": "XIAOMI_REDMI_NOTE_14_4G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "SAMSUNG_S20_FE_5G",
+        "MOTOROLA_G84_5G"
+      ],
+      "precio_regular_2da": 520,
+      "precio_caza_ideal": 330,
+      "precio_caza_maximo": 400,
+      "precio_venta_objetivo": 480,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 60,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_14S": {
+      "id": "XIAOMI_REDMI_NOTE_14S",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_14_5G",
+        "MOTOROLA_G85"
+      ],
+      "precio_regular_2da": 650,
+      "precio_caza_ideal": 440,
+      "precio_caza_maximo": 510,
+      "precio_venta_objetivo": 600,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_14_5G": {
+      "id": "XIAOMI_REDMI_NOTE_14_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "MOTOROLA_G85",
+        "XIAOMI_REDMI_NOTE_13_PRO_4G"
+      ],
+      "precio_regular_2da": 640,
+      "precio_caza_ideal": 430,
+      "precio_caza_maximo": 500,
+      "precio_venta_objetivo": 590,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_14_PRO_PLUS_5G": {
+      "id": "XIAOMI_REDMI_NOTE_14_PRO_PLUS_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "HONOR_200",
+        "SAMSUNG_S23_FE"
+      ],
+      "precio_regular_2da": 1050,
+      "precio_caza_ideal": 750,
+      "precio_caza_maximo": 860,
+      "precio_venta_objetivo": 980,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "XIAOMI_REDMI_NOTE_15_PRO_PLUS": {
+      "id": "XIAOMI_REDMI_NOTE_15_PRO_PLUS",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "MOTOROLA_EDGE_50_PRO",
+        "POCO_F6_PRO"
+      ],
+      "precio_regular_2da": 1200,
+      "precio_caza_ideal": 850,
+      "precio_caza_maximo": 980,
+      "precio_venta_objetivo": 1100,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "POCO_F5": {
+      "id": "POCO_F5",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_13_PRO_5G",
+        "SAMSUNG_A35_5G"
+      ],
+      "precio_regular_2da": 750,
+      "precio_caza_ideal": 530,
+      "precio_caza_maximo": 610,
+      "precio_venta_objetivo": 700,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "POCO_F6": {
+      "id": "POCO_F6",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_13T_14T",
+        "HONOR_400"
+      ],
+      "precio_regular_2da": 950,
+      "precio_caza_ideal": 700,
+      "precio_caza_maximo": 790,
+      "precio_venta_objetivo": 890,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "POCO_F6_PRO": {
+      "id": "POCO_F6_PRO",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_15_PRO_PLUS",
+        "MOTOROLA_EDGE_50_PRO"
+      ],
+      "precio_regular_2da": 1250,
+      "precio_caza_ideal": 920,
+      "precio_caza_maximo": 1050,
+      "precio_venta_objetivo": 1180,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "POCO_X5_PRO": {
+      "id": "POCO_X5_PRO",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "INFINIX_NOTE_40_PRO_5G",
+        "HONOR_X8C"
+      ],
+      "precio_regular_2da": 580,
+      "precio_caza_ideal": 380,
+      "precio_caza_maximo": 450,
+      "precio_venta_objetivo": 530,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "POCO_X6_5G": {
+      "id": "POCO_X6_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "SAMSUNG_S21_FE_5G",
+        "HONOR_90"
+      ],
+      "precio_regular_2da": 680,
+      "precio_caza_ideal": 460,
+      "precio_caza_maximo": 540,
+      "precio_venta_objetivo": 630,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A15": {
+      "id": "SAMSUNG_A15",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_13_4G",
+        "MOTOROLA_G54_5G"
+      ],
+      "precio_regular_2da": 400,
+      "precio_caza_ideal": 220,
+      "precio_caza_maximo": 290,
+      "precio_venta_objetivo": 360,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A16": {
+      "id": "SAMSUNG_A16",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_M8_PRO",
+        "INFINIX_HOT_60_PRO_PLUS"
+      ],
+      "precio_regular_2da": 470,
+      "precio_caza_ideal": 280,
+      "precio_caza_maximo": 350,
+      "precio_venta_objetivo": 430,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A25_5G": {
+      "id": "SAMSUNG_A25_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_15_PRO",
+        "HONOR_MAGIC7_LITE"
+      ],
+      "precio_regular_2da": 580,
+      "precio_caza_ideal": 390,
+      "precio_caza_maximo": 460,
+      "precio_venta_objetivo": 540,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A34_5G": {
+      "id": "SAMSUNG_A34_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "MOTOROLA_G85",
+        "XIAOMI_REDMI_NOTE_13_PRO_4G"
+      ],
+      "precio_regular_2da": 620,
+      "precio_caza_ideal": 420,
+      "precio_caza_maximo": 490,
+      "precio_venta_objetivo": 580,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A35_5G": {
+      "id": "SAMSUNG_A35_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_13_PRO_5G",
+        "POCO_F5"
+      ],
+      "precio_regular_2da": 750,
+      "precio_caza_ideal": 520,
+      "precio_caza_maximo": 600,
+      "precio_venta_objetivo": 700,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A52S_5G": {
+      "id": "SAMSUNG_A52S_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_M8_PRO",
+        "SAMSUNG_A26"
+      ],
+      "precio_regular_2da": 480,
+      "precio_caza_ideal": 300,
+      "precio_caza_maximo": 370,
+      "precio_venta_objetivo": 440,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_A53_5G": {
+      "id": "SAMSUNG_A53_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "HONOR_MAGIC5_LITE",
+        "HONOR_MAGIC6_LITE"
+      ],
+      "precio_regular_2da": 540,
+      "precio_caza_ideal": 350,
+      "precio_caza_maximo": 420,
+      "precio_venta_objetivo": 500,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_S20_FE_5G": {
+      "id": "SAMSUNG_S20_FE_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_14_4G",
+        "MOTOROLA_G84_5G"
+      ],
+      "precio_regular_2da": 520,
+      "precio_caza_ideal": 320,
+      "precio_caza_maximo": 400,
+      "precio_venta_objetivo": 480,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_S21_FE_5G": {
+      "id": "SAMSUNG_S21_FE_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_X6_5G",
+        "HONOR_90"
+      ],
+      "precio_regular_2da": 680,
+      "precio_caza_ideal": 460,
+      "precio_caza_maximo": 540,
+      "precio_venta_objetivo": 630,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_S22_BASE": {
+      "id": "SAMSUNG_S22_BASE",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "SAMSUNG_A54",
+        "POCO_X6_PRO_X7_PRO"
+      ],
+      "precio_regular_2da": 880,
+      "precio_caza_ideal": 620,
+      "precio_caza_maximo": 720,
+      "precio_venta_objetivo": 820,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "SAMSUNG_S23_FE": {
+      "id": "SAMSUNG_S23_FE",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_14_PRO_PLUS_5G",
+        "HONOR_200"
+      ],
+      "precio_regular_2da": 1100,
+      "precio_caza_ideal": 800,
+      "precio_caza_maximo": 900,
+      "precio_venta_objetivo": 1020,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "MOTOROLA_G54_5G": {
+      "id": "MOTOROLA_G54_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_13_4G",
+        "XIAOMI_REDMI_NOTE_15_BASE"
+      ],
+      "precio_regular_2da": 450,
+      "precio_caza_ideal": 260,
+      "precio_caza_maximo": 330,
+      "precio_venta_objetivo": 410,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "MOTOROLA_G84_5G": {
+      "id": "MOTOROLA_G84_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_14_4G",
+        "SAMSUNG_S20_FE_5G"
+      ],
+      "precio_regular_2da": 520,
+      "precio_caza_ideal": 330,
+      "precio_caza_maximo": 400,
+      "precio_venta_objetivo": 480,
+      "liquidez_horas": 24,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "MOTOROLA_EDGE_40_NEO": {
+      "id": "MOTOROLA_EDGE_40_NEO",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "MOTOROLA_G85",
+        "XIAOMI_REDMI_NOTE_13_PRO_4G"
+      ],
+      "precio_regular_2da": 620,
+      "precio_caza_ideal": 410,
+      "precio_caza_maximo": 480,
+      "precio_venta_objetivo": 570,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "MOTOROLA_EDGE_50_FUSION": {
+      "id": "MOTOROLA_EDGE_50_FUSION",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "HONOR_MAGIC8_LITE",
+        "XIAOMI_REDMI_NOTE_13_PRO_5G"
+      ],
+      "precio_regular_2da": 790,
+      "precio_caza_ideal": 550,
+      "precio_caza_maximo": 640,
+      "precio_venta_objetivo": 740,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "MOTOROLA_EDGE_50_PRO": {
+      "id": "MOTOROLA_EDGE_50_PRO",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_15_PRO_PLUS",
+        "SAMSUNG_S23_FE"
+      ],
+      "precio_regular_2da": 1150,
+      "precio_caza_ideal": 840,
+      "precio_caza_maximo": 950,
+      "precio_venta_objetivo": 1080,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": true
+      },
+      "_asumido": true
+    },
+    "HONOR_90": {
+      "id": "HONOR_90",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_X6_5G",
+        "SAMSUNG_S21_FE_5G"
+      ],
+      "precio_regular_2da": 680,
+      "precio_caza_ideal": 460,
+      "precio_caza_maximo": 540,
+      "precio_venta_objetivo": 630,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "HONOR_200_LITE": {
+      "id": "HONOR_200_LITE",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "HONOR_MAGIC5_LITE",
+        "HONOR_MAGIC6_LITE"
+      ],
+      "precio_regular_2da": 550,
+      "precio_caza_ideal": 350,
+      "precio_caza_maximo": 420,
+      "precio_venta_objetivo": 500,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1080p",
+        "max_fps": 30,
+        "ois": false,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "HONOR_200": {
+      "id": "HONOR_200",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_14_PRO_PLUS_5G",
+        "SAMSUNG_S23_FE"
+      ],
+      "precio_regular_2da": 1050,
+      "precio_caza_ideal": 750,
+      "precio_caza_maximo": 860,
+      "precio_venta_objetivo": 980,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "TECNO_CAMON_30_PRO_5G": {
+      "id": "TECNO_CAMON_30_PRO_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "XIAOMI_REDMI_NOTE_13_PRO_5G",
+        "POCO_F5"
+      ],
+      "precio_regular_2da": 750,
+      "precio_caza_ideal": 520,
+      "precio_caza_maximo": 600,
+      "precio_venta_objetivo": 700,
+      "liquidez_horas": 30,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "INFINIX_NOTE_40_PRO_5G": {
+      "id": "INFINIX_NOTE_40_PRO_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_X5_PRO",
+        "HONOR_X8C"
+      ],
+      "precio_regular_2da": 580,
+      "precio_caza_ideal": 380,
+      "precio_caza_maximo": 450,
+      "precio_venta_objetivo": 530,
+      "liquidez_horas": 36,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "1440p",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
+    },
+    "REALME_12_PRO_PLUS_5G": {
+      "id": "REALME_12_PRO_PLUS_5G",
+      "tipo": "Regateado",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_F6",
+        "XIAOMI_13T_14T"
+      ],
+      "precio_regular_2da": 950,
+      "precio_caza_ideal": 680,
+      "precio_caza_maximo": 770,
+      "precio_venta_objetivo": 880,
+      "liquidez_horas": 48,
+      "notas": "Precio provisional: confirmar en calle.",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 30,
+        "ois": true,
+        "hdr": false
+      },
+      "_asumido": true
     }
   }
 }

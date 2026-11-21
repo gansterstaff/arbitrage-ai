@@ -16,6 +16,13 @@ export interface VideoPoints {
   tope: number;
 }
 
+export interface VideoScoreBreakdown {
+  resolucion: number | null;
+  fps: number | null;
+  ois: number | null;
+  hdr: number | null;
+}
+
 export const known = <T>(v: T | PV | undefined): v is T => v !== undefined && v !== POR_VERIFICAR;
 
 /** Short human label of confirmed strengths, e.g. "4K + OIS". */

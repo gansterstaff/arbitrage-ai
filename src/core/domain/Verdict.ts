@@ -1,9 +1,17 @@
 export type VerdictColor = "VERDE" | "AMARILLO" | "ROJO";
+import type { VideoScoreBreakdown } from "./VideoSpec";
 
 export interface CalcBreakdown {
   ventaObjetivo: number; // already video-adjusted
   ventaBase: number;
-  video: { score: number | null; ajuste: number; peso: number; porVerificar: boolean; resumen: string };
+  video: {
+    score: number | null;
+    ajuste: number;
+    peso: number;
+    porVerificar: boolean;
+    resumen: string;
+    desglose: VideoScoreBreakdown;
+  };
   cazaMaximo: number;
   techoPorMargen: number;
   techoBase: number;

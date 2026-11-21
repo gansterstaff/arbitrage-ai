@@ -24,6 +24,7 @@ export interface PhoneModel {
   modificadores_color?: ColorModifier[];
   penalizacion_solo_un_chip?: boolean;
   video?: VideoSpec;
+  _asumido?: boolean;
 }
 
 export interface MarketConfig {

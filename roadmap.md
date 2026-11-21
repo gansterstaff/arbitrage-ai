@@ -8,3 +8,4 @@
 - [ ] Editor de precios/reglas (editar, agregar, desactivar modelos; importar/exportar; restaurar)
 - [ ] Personalizable: color de acento, vibración, ajuste automático de capital, nombre
 - [ ] Veredicto más visual (barra de precio con zonas)
+- [ ] Comparador táctico: separar mejor video y mejor compra, mostrar ambos márgenes y advertir datos provisionales

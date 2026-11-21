@@ -1,16 +1,17 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
-import { displayName, type PhoneModel } from "@/core/domain/PhoneModel";
+import { displayName, type MarketConfig, type PhoneModel } from "@/core/domain/PhoneModel";
+import { VideoPolicy } from "@/core/domain/policies/VideoPolicy";
 import { cn } from "@/lib/utils";
 
 const brandOf = (id: string) => {
   const n = displayName(id);
   if (/redmi|poco|xiaomi/i.test(id)) return /poco/i.test(id) ? "POCO" : "Redmi";
-  return n.split(" ")[0];
+  return n.split(" ")[0] ?? n;
 };
 const norm = (s: string) => s.toLowerCase().replace(/[_\s+-]/g, "");
 
-export function ModelPicker({ models, value, onChange }: { models: PhoneModel[]; value: string; onChange: (id: string) => void }) {
+export function ModelPicker({ models, value, onChange, cfg }: { models: PhoneModel[]; cfg: MarketConfig; value: string; onChange: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [brand, setBrand] = useState("Todas");
@@ -21,7 +22,7 @@ export function ModelPicker({ models, value, onChange }: { models: PhoneModel[];
       .filter((m) => (brand === "Todas" || brandOf(m.id) === brand) && (!nq || norm(displayName(m.id)).includes(nq) || norm(m.id).includes(nq)))
       .sort((a, b) => displayName(a.id).localeCompare(displayName(b.id), "es", { numeric: true }));
   }, [models, q, brand]);
-  const score = (m: PhoneModel) => (m as unknown as { video?: { score?: number | null } }).video?.score;
+  const score = (m: PhoneModel) => VideoPolicy.score(m.video, cfg);
 
   return (
     <div className="relative mb-2">

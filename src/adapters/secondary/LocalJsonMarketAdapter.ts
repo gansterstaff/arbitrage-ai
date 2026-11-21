@@ -24,9 +24,9 @@ export class LocalJsonMarketAdapter implements IMarketRepository {
         };
         // Base video data wins where the local copy has none.
         for (const id of Object.keys(BASE.market_graph)) {
-          const b = BASE.market_graph[id] as unknown as Record<string, unknown>;
-          const l = merged.market_graph[id] as unknown as Record<string, unknown>;
-          if (b.video && !l.video) l.video = b.video;
+          const b = BASE.market_graph[id];
+          const l = merged.market_graph[id];
+          if (b?.video && l && !l.video) merged.market_graph[id] = { ...l, video: b.video };
         }
         this.store.write(merged);
         return this.store.getSnapshot();

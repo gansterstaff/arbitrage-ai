@@ -78,7 +78,7 @@ export function ComparePanel({ market }: { market: MarketSnapshot }) {
                   </button>
                 )}
                 <Label n={String(i + 1).padStart(2, "0")}>{win ? "Ganador" : "Candidato"}</Label>
-                <ModelPicker models={models} value={s.modeloId} onChange={(id) => set(i, { modeloId: id })} />
+                <ModelPicker cfg={market.config_global} models={models} value={s.modeloId} onChange={(id) => set(i, { modeloId: id })} />
                 <div className="mb-4 flex gap-2">
                   <div className="flex flex-1 items-center rounded-md border border-input bg-background focus-within:border-primary">
                     <span className="pl-3 font-mono text-muted-foreground">S/</span>

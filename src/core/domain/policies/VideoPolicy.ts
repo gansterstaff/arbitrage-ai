@@ -14,11 +14,15 @@ const emptyBreakdown = (): VideoScoreBreakdown => ({ resolucion: null, fps: null
 const scoreBreakdown = (v: VideoSpec | undefined, cfg: MarketConfig): VideoScoreBreakdown => {
   const points = cfg.video_puntos;
   if (!v || !points) return emptyBreakdown();
+  const maxRes = known(v.max_res) ? v.max_res : undefined;
+  const maxFps = typeof v.max_fps === "number" ? v.max_fps : undefined;
+  const ois = known(v.ois) ? v.ois : undefined;
+  const hdr = known(v.hdr) ? v.hdr : undefined;
   return {
-    resolucion: known(v.max_res) ? (points.res[v.max_res] ?? 0) : null,
-    fps: known(v.max_fps) ? (points.fps.find((f) => v.max_fps >= f.min)?.pts ?? 0) : null,
-    ois: known(v.ois) ? (v.ois ? points.ois : 0) : null,
-    hdr: known(v.hdr) ? (v.hdr ? points.hdr : 0) : null,
+    resolucion: maxRes === undefined ? null : (points.res[maxRes] ?? 0),
+    fps: maxFps === undefined ? null : (points.fps.find((f) => maxFps >= f.min)?.pts ?? 0),
+    ois: ois === undefined ? null : (ois ? points.ois : 0),
+    hdr: hdr === undefined ? null : (hdr ? points.hdr : 0),
   };
 };
 

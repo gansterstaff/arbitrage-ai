@@ -1,5 +1,6 @@
-export type VerdictColor = "VERDE" | "AMARILLO" | "ROJO";
 import type { VideoScoreBreakdown } from "./VideoSpec";
+
+export type VerdictColor = "VERDE" | "AMARILLO" | "ROJO";
 
 export interface CalcBreakdown {
   ventaObjetivo: number; // already video-adjusted

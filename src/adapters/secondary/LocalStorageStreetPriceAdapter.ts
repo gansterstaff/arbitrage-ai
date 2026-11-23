@@ -1,4 +1,4 @@
-import type { StreetPrice, StreetPrices } from "@/core/domain/StreetPrice";
+import type { StreetPrices } from "@/core/domain/StreetPrice";
 import type { IStreetPriceRepository } from "@/core/ports/outbound";
 import { createLocalStore } from "./localStore";
 
@@ -7,7 +7,7 @@ export class LocalStorageStreetPriceAdapter implements IStreetPriceRepository {
   getSnapshot = () => this.s.getSnapshot();
   getServerSnapshot = () => this.s.getServerSnapshot();
   subscribe = (cb: () => void) => this.s.subscribe(cb);
-  set = (id: string, p: Omit<StreetPrice, "actualizado">) => {
+  set = (id: string, p: Parameters<IStreetPriceRepository["set"]>[1]) => {
     const clean = Object.fromEntries(Object.entries(p).filter(([, v]) => typeof v === "number" && v > 0));
     this.s.write({ ...this.s.getSnapshot(), [id]: { ...clean, actualizado: Date.now() } });
   };

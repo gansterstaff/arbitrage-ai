@@ -37,3 +37,13 @@ export interface IClockPort {
   now(): string;
   id(): string;
 }
+
+import type { StreetPrice, StreetPrices } from "../../domain/StreetPrice";
+/** Street prices the user observed in Marketplace. */
+export interface IStreetPriceRepository {
+  getSnapshot(): StreetPrices;
+  getServerSnapshot(): StreetPrices;
+  subscribe(cb: () => void): () => void;
+  set(modelId: string, p: Omit<StreetPrice, "actualizado">): void;
+  clear(modelId: string): void;
+}

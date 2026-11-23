@@ -21,3 +21,7 @@ export function useCapital() {
   const sub = useCallback((cb: () => void) => (c.subscribe ? c.subscribe.call(c, cb) : noop()), [c]);
   return useSyncExternalStore<number | null>(sub, () => c.get(), () => null);
 }
+export function useStreetPrices() {
+  const r = getContainer().street;
+  return useSyncExternalStore(r.subscribe, r.getSnapshot, r.getServerSnapshot);
+}

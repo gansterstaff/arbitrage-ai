@@ -7,6 +7,7 @@ import { CompareDealsUseCase } from "@/core/usecases/CompareDealsUseCase";
 import type { ICompareUseCase } from "@/core/ports/inbound/ICompareUseCase";
 import { LocalJsonMarketAdapter } from "@/adapters/secondary/LocalJsonMarketAdapter";
 import { LocalStorageAdapter } from "@/adapters/secondary/LocalStorageAdapter";
+import { LocalStorageStreetPriceAdapter } from "@/adapters/secondary/LocalStorageStreetPriceAdapter";
 import { BrowserHapticAdapter } from "@/adapters/secondary/BrowserHapticAdapter";
 import {
   BrowserClockAdapter,
@@ -17,7 +18,7 @@ import type { IEvaluationUseCase } from "@/core/ports/inbound/IEvaluationUseCase
 import type { ICapitalUseCase } from "@/core/ports/inbound/ICapitalUseCase";
 import type { IOperationsUseCase } from "@/core/ports/inbound/IOperationsUseCase";
 import type { IMarketAdminUseCase } from "@/core/ports/inbound/IMarketAdminUseCase";
-import type { IHapticFeedbackPort, IMarketRepository, IOperationsRepository, IPreferencesPort } from "@/core/ports/outbound";
+import type { IHapticFeedbackPort, IMarketRepository, IOperationsRepository, IPreferencesPort, IStreetPriceRepository } from "@/core/ports/outbound";
 
 export interface Container {
   market: IMarketRepository;
@@ -29,6 +30,7 @@ export interface Container {
   operations: IOperationsUseCase;
   preferences: IPreferencesPort;
   haptics: IHapticFeedbackPort;
+  street: IStreetPriceRepository;
 }
 
 let instance: Container | null = null;
@@ -50,6 +52,7 @@ export function getContainer(): Container {
       operations: new ManageOperationsUseCase(operationsRepo, capital, preferences, new BrowserClockAdapter()),
       preferences,
       haptics: new BrowserHapticAdapter(preferences),
+      street: new LocalStorageStreetPriceAdapter(),
     };
   }
   return instance;

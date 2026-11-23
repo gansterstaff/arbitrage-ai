@@ -246,31 +246,63 @@ export function VerdictHUD({ v, compact }: { v: Verdict | null; compact?: boolea
   );
 }
 
-/** Visual price bar: where the listing sits vs. offer, ceiling and inflated threshold. */
+/** Interactive price simulator: drag to preview margin, ROI or distance to ceiling. */
+type GaugeMetric = "margen" | "roi" | "techo";
 export function PriceGauge({ v }: { v: Verdict }) {
   const oferta = v.ofertaInicial ?? v.ofertaGauge;
   const { techoCompra: techo, limiteNegociable: lim, precioPublicado: p } = v;
+  const venta = v.calculo?.ventaObjetivo ?? (p != null && v.margenEnPublicado != null ? p + v.margenEnPublicado : undefined);
+  const [sim, setSim] = useState<number | null>(null);
+  const [metric, setMetric] = useState<GaugeMetric>("margen");
   if (oferta == null || techo == null || lim == null || p == null) return null;
-  const max = Math.max(lim * 1.15, p * 1.05);
-  const pct = (n: number) => `${Math.min(100, Math.max(0, (n / max) * 100))}%`;
+  const max = Math.ceil(Math.max(lim * 1.15, p * 1.05) / 10) * 10;
+  const pctN = (n: number) => Math.min(100, Math.max(0, (n / max) * 100));
+  const pct = (n: number) => `${pctN(n)}%`;
+  const x = sim ?? p;
+  const margen = venta != null ? venta - x : null;
+  const roi = margen != null && x > 0 ? (margen / x) * 100 : null;
+  const dTecho = techo - x;
+  const zona = x <= oferta ? { n: "Zona caza", c: "text-go" } : x <= techo ? { n: "Negociable", c: "text-go" } : x <= lim ? { n: "Riesgo", c: "text-wait" } : { n: "Inflado", c: "text-stop" };
+  const main = metric === "margen" ? (margen == null ? "—" : `${margen >= 0 ? "+" : ""}${formatSoles(margen)}`)
+    : metric === "roi" ? (roi == null ? "—" : `${roi.toFixed(0)}%`)
+    : `${dTecho >= 0 ? "-" : "+"}${formatSoles(Math.abs(dTecho))} ${dTecho >= 0 ? "bajo techo" : "sobre techo"}`;
   return (
     <div className="mt-6">
-      <div className="relative h-3 overflow-hidden rounded-full bg-muted">
-        <div className="absolute inset-y-0 left-0 bg-go/80" style={{ width: pct(techo) }} />
-        <div className="absolute inset-y-0 bg-wait/70" style={{ left: pct(techo), width: `calc(${pct(lim)} - ${pct(techo)})` }} />
-        <div className="absolute inset-y-0 right-0 bg-stop/70" style={{ left: pct(lim) }} />
-        <div className="absolute inset-y-0 w-0.5 bg-foreground/80" style={{ left: pct(oferta) }} />
-      </div>
-      <div className="relative h-8">
-        <div className="absolute -translate-x-1/2 text-center transition-all duration-500" style={{ left: pct(p) }}>
-          <div className="mx-auto h-0 w-0 border-x-[6px] border-b-[8px] border-x-transparent border-b-foreground" />
-          <div className="whitespace-nowrap font-mono text-[11px] font-semibold">{formatSoles(p)}</div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Simulador · arrastra para probar un precio</span>
+        <div className="flex gap-1">
+          {([ ["margen", "Margen S/"], ["roi", "ROI %"], ["techo", "Δ Techo"] ] as const).map(([k, l]) => (
+            <button key={k} type="button" onClick={() => setMetric(k)}
+              className={cn("rounded border px-2 py-0.5 font-mono text-[10px] uppercase", metric === k ? "border-primary text-primary" : "border-border text-muted-foreground")}>{l}</button>
+          ))}
+          {sim != null && <button type="button" onClick={() => setSim(null)} className="rounded border border-border px-2 py-0.5 font-mono text-[10px] uppercase text-muted-foreground">Reset</button>}
         </div>
       </div>
-      <div className="flex justify-between font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-        <span>Oferta {formatSoles(oferta)}</span>
-        <span className="text-go">Techo {formatSoles(techo)}</span>
-        <span className="text-stop">Inflado &gt; {formatSoles(lim)}</span>
+      <div className="relative h-14">
+        <div className="absolute -translate-x-1/2 whitespace-nowrap rounded border border-border bg-card px-2 py-1 text-center shadow transition-[left] duration-150" style={{ left: `clamp(70px, ${pct(x)}, calc(100% - 70px))` }}>
+          <div className={cn("font-mono text-sm font-bold tabular-nums", zona.c)}>{main}</div>
+          <div className="font-mono text-[9px] uppercase text-muted-foreground">{formatSoles(x)} · {zona.n}</div>
+        </div>
+      </div>
+      <div className="relative">
+        <div className="relative h-3 overflow-hidden rounded-full bg-muted">
+          <div className="absolute inset-y-0 left-0 bg-go" style={{ width: pct(oferta) }} />
+          <div className="absolute inset-y-0 bg-go/60" style={{ left: pct(oferta), width: `calc(${pct(techo)} - ${pct(oferta)})` }} />
+          <div className="absolute inset-y-0 bg-wait/70" style={{ left: pct(techo), width: `calc(${pct(lim)} - ${pct(techo)})` }} />
+          <div className="absolute inset-y-0 right-0 bg-stop/70" style={{ left: pct(lim) }} />
+          <div className="absolute inset-y-0 w-0.5 bg-foreground/50" style={{ left: pct(p) }} title="Publicado" />
+        </div>
+        <input type="range" aria-label="Simular precio" min={0} max={max} step={10} value={x}
+          onChange={(e) => setSim(Number(e.target.value))}
+          className="absolute inset-0 h-3 w-full cursor-grab appearance-none bg-transparent accent-foreground [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-background [&::-webkit-slider-thumb]:bg-foreground" />
+      </div>
+      <div className="relative mt-1 h-4 font-mono text-[9px] uppercase text-muted-foreground">
+        <span className="absolute -translate-x-1/2" style={{ left: pct(p) }}>▲ Publicado</span>
+      </div>
+      <div className="mt-1 grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-wider">
+        <button type="button" onClick={() => setSim(oferta)} className="text-left text-go">Caza ≤ {formatSoles(oferta)}</button>
+        <button type="button" onClick={() => setSim(techo)} className="text-center text-wait">Techo {formatSoles(techo)}</button>
+        <button type="button" onClick={() => setSim(lim)} className="text-right text-stop">Inflado &gt; {formatSoles(lim)}</button>
       </div>
     </div>
   );

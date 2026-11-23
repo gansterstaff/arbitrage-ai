@@ -16,3 +16,6 @@
 - Fix: `subscribe` de capital perdía `this`.
 ## [Inicial] MVP
 - Motor hexagonal, pipeline de 9 reglas, cockpit desktop/móvil (T1–T15).
+
+## [Unreleased]
+- Medidor de precio interactivo: simulador arrastrable con métrica Margen S/, ROI % o Δ Techo y zonas clicables.

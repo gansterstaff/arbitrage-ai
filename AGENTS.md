@@ -6,3 +6,4 @@
 - No business numbers (margins, penalties, thresholds, prices) in code; they come from `src/data/market.json` via `IMarketRepository` — so prices recalibrate without code changes.
 - The engine runs client-side (offline-first); no backend is required to evaluate a deal.
 - Engine changes must keep `src/core/usecases/EvaluateDealUseCase.test.ts` (plan cases T1–T15) green.
+- Decisions are recorded as ADRs in `docs/adr/` and user-visible changes in `CHANGELOG.md` — keeps chat lean.

@@ -3,6 +3,7 @@ import { BookmarkPlus, Check, RotateCcw, ShoppingCart } from "lucide-react";
 import type { MarketSnapshot } from "@/core/domain/PhoneModel";
 import { useTriage } from "./useTriage";
 import { Brand, NavTabs } from "./NavTabs";
+import { MarketPulsePanel } from "./MarketPulsePanel";
 import { CapitalWidget, InspectionChecklist, Label, ModelPicker, OfferLadder, Panel, PriceInput, RiskSwitches, ScriptPanel, VerdictHUD } from "./panels";
 
 export function TriageCockpit({ market }: { market: MarketSnapshot }) {
@@ -59,6 +60,13 @@ export function TriageCockpit({ market }: { market: MarketSnapshot }) {
             <Label n="02">Modelo objetivo</Label>
             <ModelPicker t={t} market={market} />
           </Panel>
+          {t.model && (
+            <MarketPulsePanel
+              model={t.model}
+              market={market}
+              {...(t.precioNum > 0 ? { precio: t.precioNum } : {})}
+            />
+          )}
           <Panel>
             <Label n="03">Riesgos detectados</Label>
             <RiskSwitches t={t} />

@@ -9,5 +9,6 @@
 - [x] Personalización
 - [x] Veredicto visual (barra de precio)
 - [x] Comparador táctico (video vs compra, dos márgenes, provisionales)
+- [x] Vista espectador: techo real por rotación y radar de rivales en Evaluar
 - [x] Documentación: ADR, diseño, CHANGELOG
 - [ ] Analizar anuncios con fotos (siguiente)

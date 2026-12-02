@@ -5,23 +5,21 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { displayName, type MarketConfig, type PhoneModel } from "@/core/domain/PhoneModel";
 import { VideoPolicy } from "@/core/domain/policies/VideoPolicy";
 import { cn } from "@/lib/utils";
+import { matchesModelSearch } from "./modelSearch";
 
 const brandOf = (id: string) => {
   const name = displayName(id);
   if (/redmi|poco|xiaomi/i.test(id)) return /poco/i.test(id) ? "POCO" : "Redmi";
   return name.split(" ")[0] ?? name;
 };
-const norm = (value: string) => value.toLowerCase().replace(/[_\s+-]/g, "");
-
 export function ModelPicker({ models, value, onChange, cfg }: { models: PhoneModel[]; cfg: MarketConfig; value: string; onChange: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState("Todas");
   const brands = useMemo(() => ["Todas", ...Array.from(new Set(models.map((model) => brandOf(model.id)))).sort()], [models]);
   const list = useMemo(() => {
-    const normalized = norm(query.trim());
     return models
-      .filter((model) => (brand === "Todas" || brandOf(model.id) === brand) && (!normalized || norm(displayName(model.id)).includes(normalized) || norm(model.id).includes(normalized)))
+      .filter((model) => (brand === "Todas" || brandOf(model.id) === brand) && matchesModelSearch(model.id, query))
       .sort((a, b) => displayName(a.id).localeCompare(displayName(b.id), "es", { numeric: true }));
   }, [models, query, brand]);
 

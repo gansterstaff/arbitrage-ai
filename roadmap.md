@@ -11,4 +11,6 @@
 - [x] Comparador táctico (video vs compra, dos márgenes, provisionales)
 - [x] Vista espectador: techo real por rotación y radar de rivales en Evaluar
 - [x] Documentación: ADR, diseño, CHANGELOG
+- [x] Comparativa: Honor Magic7 Lite vs. Magic8 Lite, alias de búsqueda y validación en navegador
+- [x] Verificar en navegador el panel de mercado tras corregir hidratación (escritorio y móvil)
 - [ ] Analizar anuncios con fotos (siguiente)

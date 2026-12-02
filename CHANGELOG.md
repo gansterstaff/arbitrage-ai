@@ -18,5 +18,6 @@
 - Motor hexagonal, pipeline de 9 reglas, cockpit desktop/móvil (T1–T15).
 
 ## [Unreleased]
+- Comparar abre con Honor Magic7 Lite vs. Magic8 Lite; «Honor 8 Lite» también encuentra Magic8 Lite sin duplicar el catálogo.
 - Vista espectador integrada en Evaluar: precios de calle, techo real y radar de rivales; pruebas de mercado y documentación ADR 0004.
 - Medidor de precio interactivo: simulador arrastrable con métrica Margen S/, ROI % o Δ Techo y zonas clicables.

@@ -24,7 +24,7 @@ type PriceMode = "individual" | "igualado";
 const TONE = { VERDE: "text-go border-go", AMARILLO: "text-wait border-wait", ROJO: "text-stop border-stop" } as const;
 const initialSlots: Slot[] = [
   { modeloId: "HONOR_MAGIC7_LITE", precio: "", etiqueta: "" },
-  { modeloId: "SAMSUNG_S22_BASE", precio: "", etiqueta: "" },
+  { modeloId: "HONOR_MAGIC8_LITE", precio: "", etiqueta: "" },
 ];
 
 const parsePrice = (value: string) => Number(value.replace(",", ".")) || 0;

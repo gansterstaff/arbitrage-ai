@@ -1,4 +1,8 @@
 # Changelog
+## [2026-12-03] POCO X8 Pro Max en Comparar
+- Añadido al catálogo y selector, con perfil 4K60 + OIS y HDR de grabación pendiente de verificar.
+- Rangos de segunda mano provisionales; la referencia oficial de equipo nuevo es S/ 2,499 en Xiaomi Perú.
+- Comparte relaciones de rivalidad con POCO F6 Pro, Redmi Note 15 Pro+ y Xiaomi 13T/14T.
 ## [2026-11-22] Comparador táctico
 - Mejor video vs mejor compra por separado; margen a precio publicado y a oferta inicial.
 - Opción de igualar precio; avisos de datos provisionales y video por verificar.

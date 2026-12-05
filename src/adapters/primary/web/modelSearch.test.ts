@@ -14,4 +14,8 @@ describe("búsqueda de modelos para Comparar", () => {
   it("no confunde el alias con Honor Magic7 Lite", () => {
     expect(matchesModelSearch("HONOR_MAGIC7_LITE", "Honor 8 Lite")).toBe(false);
   });
+
+  it("encuentra POCO X8 Pro Max en el selector de Comparar", () => {
+    expect(matchesModelSearch("POCO_X8_PRO_MAX", "Poco X8 Pro Max")).toBe(true);
+  });
 });

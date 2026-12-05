@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.18-v5",
+  "version": "2026.12.03-v6",
   "config_global": {
     "margen_minimo": 70,
     "castigo_tapa_rajada": 60,
@@ -862,6 +862,29 @@
         "max_fps": 60,
         "ois": true,
         "hdr": true
+      },
+      "_asumido": true
+    },
+    "POCO_X8_PRO_MAX": {
+      "id": "POCO_X8_PRO_MAX",
+      "tipo": "Gama_Alta_Video",
+      "activo": true,
+      "competidor_directo": [
+        "POCO_F6_PRO",
+        "XIAOMI_REDMI_NOTE_15_PRO_PLUS",
+        "XIAOMI_13T_14T"
+      ],
+      "precio_regular_2da": 2100,
+      "precio_caza_ideal": 1550,
+      "precio_caza_maximo": 1750,
+      "precio_venta_objetivo": 1900,
+      "liquidez_horas": 48,
+      "notas": "Precios de segunda mano y rotación provisionales; confirmar con anuncios reales. Referencia oficial nuevo Xiaomi Perú: S/ 2,499 (03/12/2026). Video: 4K60 con OIS; HDR de grabación por verificar. Fuentes: https://www.mi.com/pe/product/poco-x8-pro-max/buy/ ; https://www.mi.com/pe/product/poco-x8-pro-max/specs/ ; https://www.mobile57.com/pe/phones/poco-x8-pro-max-15914",
+      "video": {
+        "max_res": "4K",
+        "max_fps": 60,
+        "ois": true,
+        "hdr": "por_verificar"
       },
       "_asumido": true
     },

@@ -55,4 +55,19 @@ describe("Comparador táctico", () => {
     });
     expect(result.explicacionVideo).toContain("Datos por verificar: HONOR MAGIC7 LITE");
   });
+
+  it("permite comparar el POCO X8 Pro Max y marca su precio como provisional", () => {
+    const result = compare.compare(
+      [{ id: "poco-x8", modeloId: "POCO_X8_PRO_MAX", precioPublicado: 1800 }],
+      10000,
+      M,
+    );
+
+    expect(result.filas[0]).toMatchObject({
+      scoreVideo: 9,
+      videoPorVerificar: true,
+      precioProvisional: true,
+    });
+    expect(result.filas[0]?.candidato.modeloId).toBe("POCO_X8_PRO_MAX");
+  });
 });
